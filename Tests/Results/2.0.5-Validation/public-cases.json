@@ -1,0 +1,320 @@
+{
+  "format": "Unity Test Framework public cases collected through Editor connection",
+  "cases": [
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.CsvVersionLabelSurvivesReportLoading(\"Shader 1.2.3\")",
+      "result": "Passed",
+      "durationSeconds": 0.6359358
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.CsvVersionLabelSurvivesReportLoading(\"Shader \\\"Edition, A\\\" 1.2.3\")",
+      "result": "Passed",
+      "durationSeconds": 0.5819088
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.CsvVersionLabelSurvivesReportLoading(\"Shader 1.2.3\\n追加情報\")",
+      "result": "Passed",
+      "durationSeconds": 0.5889288
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.CsvVersionLabelSurvivesReportLoading(\"シェーダー 1.2.3\")",
+      "result": "Passed",
+      "durationSeconds": 0.584086
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.EmptyReportLoadsWithoutRows(\"\")",
+      "result": "Passed",
+      "durationSeconds": 0.6128868
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.EmptyReportLoadsWithoutRows(\"MaterialName,MaterialPath,OriginalShaderName,RenderQueue,ShaderDefaultQueue,ShaderVersion\\n\")",
+      "result": "Passed",
+      "durationSeconds": 0.6035302
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.LegacyCsvWithoutQueueOrVersionLoadsAsUnknown",
+      "result": "Passed",
+      "durationSeconds": 0.6044251
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.LegacyReportWithoutQueueStillAssignsShader",
+      "result": "Passed",
+      "durationSeconds": 1.7535079
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.MissingOriginalShaderLeavesSelectedMaterialUnchanged",
+      "result": "Passed",
+      "durationSeconds": 1.622574
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"-1\",\"3077\",\"3077\")",
+      "result": "Passed",
+      "durationSeconds": 0.5780534
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"0\",\"2000\",\"0\")",
+      "result": "Passed",
+      "durationSeconds": 0.636325
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"2450\",\"2000\",\"2450\")",
+      "result": "Passed",
+      "durationSeconds": 0.5885076
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"5000\",\"2000\",\"5000\")",
+      "result": "Passed",
+      "durationSeconds": 0.574397
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"-1\",\"\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5774258
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"-1\",\"-1\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5765211
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"\",\"2000\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5742528
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"-2\",\"2000\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5754375
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"5001\",\"2000\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5729361
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.QueueLabelsUseReportValuesWithoutInstalledShader(\"invalid\",\"2000\",\"unknown\")",
+      "result": "Passed",
+      "durationSeconds": 0.5873007
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(-1)",
+      "result": "Passed",
+      "durationSeconds": 1.9816124
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(0)",
+      "result": "Passed",
+      "durationSeconds": 1.9371756
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(2000)",
+      "result": "Passed",
+      "durationSeconds": 1.9701253
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(2450)",
+      "result": "Passed",
+      "durationSeconds": 1.9542134
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(2500)",
+      "result": "Passed",
+      "durationSeconds": 1.9514603
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(3100)",
+      "result": "Passed",
+      "durationSeconds": 1.9620549
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(4000)",
+      "result": "Passed",
+      "durationSeconds": 1.9649619
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectedAssignmentPreservesMaterialDataAfterSaveAndRepeat(5000)",
+      "result": "Passed",
+      "durationSeconds": 1.9454703
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.SelectingOneRowLeavesOtherMaterialUnchanged",
+      "result": "Passed",
+      "durationSeconds": 2.0891001
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",-1,False)",
+      "result": "Passed",
+      "durationSeconds": 1.9384331
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",-1,True)",
+      "result": "Passed",
+      "durationSeconds": 1.9605006
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",0,False)",
+      "result": "Passed",
+      "durationSeconds": 1.9767259
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",0,True)",
+      "result": "Passed",
+      "durationSeconds": 1.9397538
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",2100,False)",
+      "result": "Passed",
+      "durationSeconds": 1.9550696
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",2100,True)",
+      "result": "Passed",
+      "durationSeconds": 2.0392886
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",5000,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8760646
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"\",5000,True)",
+      "result": "Passed",
+      "durationSeconds": 2.0686428
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",-1,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8946203
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",-1,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8644177
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",0,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8839013
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",0,True)",
+      "result": "Passed",
+      "durationSeconds": 2.0517921
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",2100,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8844009
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",2100,True)",
+      "result": "Passed",
+      "durationSeconds": 1.880805
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",5000,False)",
+      "result": "Passed",
+      "durationSeconds": 2.0411008
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"5001\",5000,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8852314
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",-1,False)",
+      "result": "Passed",
+      "durationSeconds": 1.9227141
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",-1,True)",
+      "result": "Passed",
+      "durationSeconds": 1.9047393
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",0,False)",
+      "result": "Passed",
+      "durationSeconds": 2.2614597
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",0,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8892059
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",2100,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8742461
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",2100,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8943445
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",5000,False)",
+      "result": "Passed",
+      "durationSeconds": 2.050876
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"invalid\",5000,True)",
+      "result": "Passed",
+      "durationSeconds": 1.9016073
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",-1,False)",
+      "result": "Passed",
+      "durationSeconds": 2.0195701
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",-1,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8833105
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",0,False)",
+      "result": "Passed",
+      "durationSeconds": 1.8789713
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",0,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8856544
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",2100,False)",
+      "result": "Passed",
+      "durationSeconds": 2.2068432
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",2100,True)",
+      "result": "Passed",
+      "durationSeconds": 1.8769185
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",5000,False)",
+      "result": "Passed",
+      "durationSeconds": 2.0586886
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownQueueNeverSkipsOrRollsBack(\"-2\",5000,True)",
+      "result": "Passed",
+      "durationSeconds": 1.9044107
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnknownShaderDefaultLabelDoesNotBlockReportedMinusOneQueue",
+      "result": "Passed",
+      "durationSeconds": 1.6500574
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnselectedMaterialIsNotModified(False)",
+      "result": "Passed",
+      "durationSeconds": 1.6744025
+    },
+    {
+      "name": "AvatarRecovery.PublicTests.PublicShaderListTests.UnselectedMaterialIsNotModified(True)",
+      "result": "Passed",
+      "durationSeconds": 1.5458368
+    }
+  ]
+}

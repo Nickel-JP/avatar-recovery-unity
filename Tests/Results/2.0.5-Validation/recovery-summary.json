@@ -1,0 +1,91 @@
+{
+  "format": "AvatarRecovery local recovery validation v1",
+  "recordedUtc": "2026-12-10T09:19:42.399209+00:00",
+  "packageVersion": "2.0.5",
+  "packageSha256": "ddee0da50e76bcf4ae553c508ec7c70dccdb87547dfc2e18ffe60968ce61d35b",
+  "assemblySha256": "a740e0108d306819d5b060471d54420764588327942da841a2819e873cc25da8",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "local interactive Unity Editor",
+  "standardFixturesCompleted": 6,
+  "supplementalFixturesCompleted": 6,
+  "inventory": {
+    "sourceObjects": 32397,
+    "excludedShaderScriptAndBundleMetadata": 274,
+    "eligibleSourceObjects": 32123,
+    "unit": "Unique original bundle object, not output file or test case",
+    "sourceAndMediaIntegrityChecksPassed": true
+  },
+  "audio": {
+    "sourceObjects": 380,
+    "payloadAndSettingsChecked": 378,
+    "payloadCheckedWithNameDifferences": 2,
+    "independentPlaybackPerformed": false
+  },
+  "sdkSpecificSettings": {
+    "checked": 6180,
+    "initialExportAndSavedGuidFileIdMatched": 6180,
+    "allOriginalFieldsCovered": false
+  },
+  "nativeComparison": {
+    "previousOutputObjects": 1841,
+    "finalOutputObjects": 1968,
+    "missingPreviousObjects": 0,
+    "changedPreviousBodiesOrMetadata": 0,
+    "newlyIncludedObjects": 127,
+    "newlyIncludedObjectsAreNotANewFileOrRecoveredAssetCount": true,
+    "comparisonScope": "Selected serialized Native outputs; whole body and embedded payload, metadata except generated GUID and creation time",
+    "previousOutputsIncludeEarlierSupplementalResults": true
+  },
+  "prefabs": {
+    "missingScripts": 0,
+    "missingReferencesDetectedBySerializedObject": 0,
+    "nullMaterialSlots": 168,
+    "nullMaterialSlotsIndependentlyMatchedToOriginalNullPointers": 168,
+    "scope": "Saved prefab objects and references; rendering not tested"
+  },
+  "targetedAnimator": {
+    "behaviours": 18,
+    "states": 18,
+    "transitions": 25,
+    "conditions": 32,
+    "allTargetValuesMatchedByUniqueStateNameBeforeAndAfterReimport": true,
+    "controllerBytesMetadataAndGuidFileIdUnchangedByReimport": true,
+    "stateCollectionOrderDiffersFromCriterion": true
+  },
+  "verificationStatuses": {
+    "AnimationRuntimeCurvesVerified": 1906,
+    "SerializedSourceFieldsVerified": 15829,
+    "SerializedDataVerified": 6180,
+    "NativeContentVerified": 151,
+    "AnimationPlaybackVerified": 2222,
+    "SignedZeroNormalizedVerified": 1695,
+    "NativeTextureExactVerified": 1801,
+    "OutputIdentityConfirmed": 738,
+    "AudioPayloadSettingsVerified": 378,
+    "AnimationSourceCurvesSignedZeroVerified": 9,
+    "AnimationSourceCurvesVerified": 621,
+    "MaterialShaderListVerified": 467,
+    "PrefabRootNameNormalizedVerified": 6,
+    "ParticleDefaultStreamsVerified": 4,
+    "ControllerRuntimeGraphVerified": 38,
+    "AvatarStringTableVerified": 4,
+    "ControllerGraphPartiallyVerified": 5,
+    "BlueprintResetVerified": 6,
+    "AnimationEditorCurvesVerified": 55,
+    "NativeTextureReferenceIncomplete": 2,
+    "BuiltinReferenceConfirmed": 3,
+    "MediaPayloadVerified": 2,
+    "UserEditedPreserved": 1
+  },
+  "universal99PercentRecoveryEstablished": false,
+  "limits": [
+    "Test counts, source retention, stage completion, SDK-specific settings, and output identity are not a full recovery percentage.",
+    "738 objects have output identity checks without full content proof; partial curves, controller graphs, and texture owner checks remain separate.",
+    "Two audio names differ through existing collision or character normalization; payloads and saved AudioSource references were independently checked.",
+    "Two texture owner checks stop at an external built-in Shader reference; texture payloads, mip chains, settings, and saved Material texture pointers were checked.",
+    "One RenderTexture was preserved after Unity reserialized it; separate source-field and reference checks found no value loss.",
+    "Original shader/custom script reconstruction, all runtime playback, rendering, VRChat upload, and every historical README scenario are outside this result.",
+    "The latest five standard timings include documented storage-maintenance interference; no universal ten-minute guarantee is claimed."
+  ]
+}

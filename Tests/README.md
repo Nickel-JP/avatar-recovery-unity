@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.4 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.5 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.4-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.5-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -28,6 +28,8 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The [2.0.5 local Editor result](Results/2.0.5-Validation/summary.json) records 63 public cases passed, 0 failed, and 0 skipped against the signed DLL with SDK 3.10.6. It was collected through the Unity Test Framework Editor connection inside a 177-case local run. [Individual public cases](Results/2.0.5-Validation/public-cases.json). An NUnit XML export and a GitHub Actions Unity run are not claimed for this record.
 
 The [2.0.4 local result](Results/2.0.4-20261129/summary.json) records 63 passed, 0 failed, and 0 skipped against the signed DLL in Unity 2022.3.22f1 with SDK 3.10.5. [NUnit XML](Results/2.0.4-20261129/results.xml). A separate SDK 3.10.6 avatar-fixture run checked targeted Animator recovery, save, and reimport; its [sanitized summary](Results/2.0.4-20261129/recovery-summary.json) retains the unresolved quality diagnostics. It is not part of the 63 public tests.
 
@@ -41,7 +43,7 @@ The [local 1.2.27 snapshot](Results/1.2.27-20261026/summary.json) from 2026-10-2
 
 The [1.2.26 snapshot](Results/1.2.26-20261024/summary.json) retains its 63-test result. Two additional Texture2DArray checks passed separately against that signed package.
 
-The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.4; use the corresponding repository revision to repeat an older suite.
+The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.5; use the corresponding repository revision to repeat an older suite.
 
 This is not the historical 517-test suite. It does not cover real-avatar recovery, large real-world-bundle completion, repeated-run memory use, original shader-file version extraction, GUI operation or appearance, SDK lower-bound decisions, or recovery from an operating-system file-write denial. Clicking Continue / Cancel on the large-file warning has not been tested in the final package's GUI. Historical local tests using private input remain separate evidence.
 
