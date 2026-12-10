@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**Stable version 2.0.4** · [Download on GitHub](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.4) · [Update history](#update-history)
+**Stable version 2.0.5** · [Download on GitHub](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.5) · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-To update an existing installation, refresh the repository and select **2.0.4**.
+To update an existing installation, refresh the repository and select **2.0.5**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -53,14 +53,28 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.4 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.4.sha256.txt)
+- [2.0.5 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.5.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
+
+## Standard and Supplemental Recovery
+
+Run AssetRipper and standard restoration from **File Recovery**. After completion, **OK** closes the result dialog and **追加復元を開始** starts the optional supplemental pass for the same output.
+
+To continue later, use the **Additional Recovery** section near the top of File Recovery: select the restored data and click **Additional Recovery...**. The same button is available inside **Recovery History**. Keep the original file, restored output, and continuation data.
+
+In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. Manual is the default. Automatic runs the supplemental recovery and detailed validation after standard restoration. Supplemental work can take several minutes to 30 minutes or more, depending on the bundle and system.
+
+**Additional pass completed** records that the pass finished. Review `BundleRecoveryReport.json` for unresolved objects, preserved edits, partial checks, and limits; it does not certify complete recovery of the whole bundle.
 
 ## Reproducible Tests
 
-The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.4 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
+The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.5 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
+
+The signed 2.0.5 package passed all 177 targeted EditMode checks in the local Unity 2022.3.22f1 Editor with SDK 3.10.6, with no failures or skips. These include the 63 public shader-list cases plus separate SDK, AAO, Gesture, native-asset, media, and continuation checks. All 30 package self-tests also passed. [Public cases and package identity](Tests/Results/2.0.5-Validation/summary.json). The public-case report is the genuine Test Framework result collected through the Editor connection; it is not an XML export or a GitHub Actions Unity run.
+
+The same signed package completed standard and supplemental restoration for six private local fixtures. All 380 audio objects reached payload checks; 378 also passed the settings check, while two retain filename-related name differences. The targeted 18 behaviours, 18 states, 25 transitions, and 32 conditions matched by unique State name before and after reimport. Source retention and partial checks are reported separately from full recovery. [Recovery validation scope](Tests/Results/2.0.5-Validation/recovery-summary.json).
 
 The signed 2.0.4 package passed 63 public EditMode tests with SDK 3.10.5 and 30 package self-tests. A local avatar fixture was recovered, saved, and reopened with SDK 3.10.6: all 18 targeted state behaviours, 18 states, 25 transitions, and 32 conditions matched the source data, with no recovery errors or missing scripts. Existing unresolved shader references still require manual repair; this does not establish complete recovery of every bundled object. [Public test results](Tests/Results/2.0.4-20261129/summary.json) · [Recovery validation scope](Tests/Results/2.0.4-20261129/recovery-summary.json)
 
@@ -94,6 +108,18 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.5 - Standard and Supplemental Recovery
+
+- Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
+- Adds an always-visible Additional Recovery section in File Recovery. Select an earlier result and continue without reopening the completion dialog; recovery-history entries retain the same action.
+- Fixes unchanged imported images and audio being excluded from supplemental restoration. Records both asset data and import metadata while preserving later user edits.
+- Preserves partial mip chains, texture settings, and saved references for supported textures and cubemaps. Reduces repeated texture-import work without omitting content checks.
+- Corrects cancellation propagation, isolated bundle ownership, saved Scene references, and shader-list matching for multiline and Unicode names while keeping existing shader-list formats and manual assignment.
+- Removes a Unity Console error while validating non-readable built-in textures.
+- The signed package passed 177 local EditMode checks, including the 63 public shader-list tests, and all 30 package self-tests. See the verification scope below for what these checks establish.
+
+Supplemental-pass completion is not a guarantee that every bundled object has passed all content, reference, playback, or rendering checks. Missing source data and unavailable original shaders or custom scripts can still require manual work. A universal 99% recovery claim is not made.
 
 ### Version 2.0.4 - Animator and Media Recovery
 

@@ -28,7 +28,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: 2.0.4
+  VERSION: 2.0.5
 
 jobs:
   verify:

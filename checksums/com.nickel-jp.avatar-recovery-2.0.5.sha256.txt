@@ -1,0 +1,12 @@
+# AvatarRecovery 2.0.5 public checksums
+# GeneratedAtUtc: 2026-12-04T16:32:40.7163136Z
+# PackageId: com.nickel-jp.avatar-recovery
+# SigningMode: CertificateStore
+# SignerSubject: CN=Nickel-JP AvatarRecovery Self-Signed Code Signing
+# SignerThumbprint: 960260D2C8E24599FD3BC639F393733DE07997E2
+# SignatureStatus: Valid
+d813af4b0bd10a3e8948ab581fa213a67319064cc520caf5664bd004df2de14e  certificates/avatar-recovery-self-signed-code-signing.cer
+b4bb373bdea7d709a51e247c6126a870d76c0d12a30a17d290ed270ed98b85a5  certificates/avatar-recovery-self-signed-code-signing.cer.pem
+ddee0da50e76bcf4ae553c508ec7c70dccdb87547dfc2e18ffe60968ce61d35b  packages/com.nickel-jp.avatar-recovery-2.0.5.zip
+a740e0108d306819d5b060471d54420764588327942da841a2819e873cc25da8  packages/com.nickel-jp.avatar-recovery-2.0.5.zip!/Editor/EditorTools.AvatarRecovery.Editor.dll
+b76653f3e4ad48e3c20d46e9d9161e1e77267c310a5fc06c4c4404bf8190642d  packages/com.nickel-jp.avatar-recovery-2.0.5.zip!/Editor/EditorTools.AvatarRecovery.Editor.dll.runtime.sig

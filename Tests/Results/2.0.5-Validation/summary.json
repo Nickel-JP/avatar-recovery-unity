@@ -1,0 +1,26 @@
+{
+  "format": "AvatarRecovery public Unity test result v2",
+  "packageVersion": "2.0.5",
+  "packageSha256": "ddee0da50e76bcf4ae553c508ec7c70dccdb87547dfc2e18ffe60968ce61d35b",
+  "assemblySha256": "a740e0108d306819d5b060471d54420764588327942da841a2819e873cc25da8",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "local interactive Unity Editor",
+  "executionMethod": "Unity Test Framework via CoplayDev Editor connection",
+  "testClass": "AvatarRecovery.PublicTests.PublicShaderListTests",
+  "result": "Passed",
+  "total": 63,
+  "passed": 63,
+  "failed": 0,
+  "skipped": 0,
+  "xmlExported": false,
+  "publicCasesSha256": "05b81b13660cfad6972c8420cb27c0293915d3fcbfe107d3a17d85b202521a56",
+  "separateTargetedCases": 114,
+  "combinedLocalRunPassed": 177,
+  "packageSelfTestsPassed": 30,
+  "limitations": [
+    "Not a GitHub Actions Unity run.",
+    "Test cases are not a recovered-asset percentage.",
+    "Private fixture and product source are not distributed."
+  ]
+}

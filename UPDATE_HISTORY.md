@@ -1,5 +1,18 @@
 # AvatarRecovery Update History
 
+## Version 2.0.5 - Standard and Supplemental Recovery
+
+- Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
+- Adds an always-visible Additional Recovery section in File Recovery. Select an earlier result and continue without reopening the completion dialog; recovery-history entries retain the same action.
+- Fixes unchanged imported images and audio being excluded from supplemental restoration. Records both asset data and import metadata while preserving later user edits.
+- Preserves partial mip chains, texture settings, and saved references for supported textures and cubemaps. Reduces repeated texture-import work without omitting content checks.
+- Corrects cancellation propagation, isolated bundle ownership, saved Scene references, and shader-list matching for multiline and Unicode names while keeping existing shader-list formats and manual assignment.
+- Removes a Unity Console error while validating non-readable built-in textures.
+- The signed package passed 177 local EditMode checks, including the 63 public shader-list tests, and all 30 package self-tests. See the verification scope below for what these checks establish.
+
+Supplemental-pass completion is not a guarantee that every bundled object has passed all content, reference, playback, or rendering checks. Missing source data and unavailable original shaders or custom scripts can still require manual work. A universal 99% recovery claim is not made.
+
+
 ## Version 2.0.4 - Animator and Media Recovery
 
 - Fixes missing Animator states and transitions, including references to VRChat state behaviours.
