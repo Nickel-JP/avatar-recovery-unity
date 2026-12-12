@@ -1,5 +1,16 @@
 # AvatarRecovery Update History
 
+## Version 2.0.6 - Recovery Fidelity and Validation
+
+- Repairs Controller masks, empty motions, Behaviour references, and recovered clip-name handling while preserving existing asset identities and later user edits.
+- Distinguishes Avatar and World inputs using their declared format and internal bundle/SDK evidence before applying dedicated recovery steps.
+- Preserves supported image faces, mip levels, settings, references, and audio settings, and improves additional restoration of the targeted original objects.
+- Avoids an Editor crash during additional recovery of Worlds containing large Mesh data. Retains complete payload comparisons and rejects invalid saved-field matches.
+- Keeps Manual as the default, with Automatic in Settings and the existing Additional Recovery entry in File Recovery and Recovery History. Modular Avatar and NDMF remain optional.
+- The C13 Editor DLL passed 218 targeted EditMode cases, 50 focused Mesh cases, and 30 package self-tests. The six-Avatar and original-object evidence from C12 remains separately identified.
+
+This is an unpublished local candidate. Avatar GUI/save/reimport and W03/W04 World continuation/save/reimport checks are complete within the documented scope. The aggregate source-integrity flag remains false for W03/W04 because each source retains two null-script objects; these are not counted as recovered. Original shaders/custom scripts, full rendering/playback, and VRChat runtime remain separate limits. No universal 99% recovery or ten-minute guarantee is made. Existing Shader Lists, manual shader assignment, SDK reference correction, and project dependencies remain compatible.
+
 ## Version 2.0.5 - Standard and Supplemental Recovery
 
 - Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
@@ -477,7 +488,7 @@ This update adds `.vrcp` as a formal third recovery type while preserving the ex
 
 This update fixes a Windows path-length failure where `Shaders.txt` could be generated but `MaterialShaderMap.txt` / `.csv` failed with `DirectoryNotFoundException` in long VCC project paths.
 
-- Changed restored folder and prefab names to a shorter, identifiable format such as `Drakepq [avtr_0cb6582b]`.
+- Changed restored folder and prefab names to a shorter, identifiable format such as `AvatarName [avtr_XXXXXXXX]` (placeholder values).
 - Meaningful source names keep the avatar name and author when available; weak placeholder names such as `___`, `__data`, or `Unknown` are omitted.
 - Added warnings when a restored name exceeds 80 characters or when a generated report path exceeds 240 characters. The restore continues after warning.
 - Changed newly generated shader report folders to fixed `_ShaderReport` folders to avoid duplicated long names like `RestoredName of Shaders`.

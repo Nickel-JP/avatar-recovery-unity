@@ -2,7 +2,9 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**Stable version 2.0.5** · [Download on GitHub](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.5) · [Update history](#update-history)
+**Local release candidate 2.0.6** · [Published stable version 2.0.5](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.5) · [Update history](#update-history)
+
+This candidate has not been published. Local validation and publication are separate steps.
 
 ## Install
 
@@ -14,7 +16,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-To update an existing installation, refresh the repository and select **2.0.5**.
+For the published stable release, refresh the repository and select **2.0.5**. Version 2.0.6 is currently a local candidate.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -53,7 +55,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.5 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.5.sha256.txt)
+- [2.0.6 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.6.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -68,9 +70,21 @@ In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. 
 
 ## Reproducible Tests
 
-The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.5 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
+The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.6 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
+
+The C13 candidate passed 218 targeted EditMode cases in one genuine Unity Test Framework run with Unity 2022.3.22f1 and SDK 3.10.6. Failures, skips, and inconclusive results were zero, and persistent Assets were clean before and after the run. The cases include the 63 public shader-list tests. An additional 50 focused Mesh cases and all 30 package self-tests passed. [Public cases and exact binary identity](Tests/Results/2.0.6-Validation/summary.json).
+
+The fixed C12 evidence covers supplemental recovery for six Avatar inputs, the original 69-item investigation cohort, all 96 runtime-clip cases, 100 distinct selected clips, 573 Renderers, and all 380 audio payload/settings checks. These cohorts overlap and must not be added together. The original ten targeted objects also passed explicit reimport and comparison-only rebundling checks. C12 evidence is retained as evidence for that candidate; final-candidate impact checks are reported separately.
+
+C13 completed supplemental restoration for the large W03 World from the preserved C11 standard-restoration state. Its 1,008 Mesh objects passed checks against the original serialized fields, including payload hashes and stored flags; 1,002 used the general field check and six used the stored-flag compatibility check. Scene save/reimport preserved the inspected counts, references, and GUID. Native canonical checks, original source-field checks, remaining unresolved objects, and complete-scene equivalence are separate results. [Recovery scope, timings, and remaining limits](Tests/Results/2.0.6-Validation/recovery-summary.json).
+
+C13 also completed a fresh real-Avatar standard and supplemental GUI flow using the permanent Additional Recovery entry after closing the normal-result dialog. The saved Prefab had no missing scripts; its body, metadata, and GUID remained unchanged through the additional pass. The original source, Avatar-compatible routing, and stored state/report were bound to that candidate. Explicit save/reimport after closing the GUI also preserved Prefab bytes, metadata, GUID, local ID, hierarchy counts, and zero missing scripts.
+
+C13 completed standard and supplemental restoration of W04 and its separate scene save/reimport checks. All 1,009 W04 Mesh objects passed the original source-field and payload checks. The World scene inspection covered saved counts and references; it does not establish whole-scene rendering or runtime equivalence.
+
+Both W03 and W04 retain SourceDataIntegrityVerified=false: each original bundle contains two 32-byte class-114 objects with null script references. Their raw and typed-data hashes match the retained source inventory, and the same unresolved objects predate supplemental recovery. No script type or settings are inferred. Media and reference-inventory checks passed; whole-bundle source integrity is not established. Completion and source retention do not establish a universal recovery percentage.
 
 The signed 2.0.5 package passed all 177 targeted EditMode checks in the local Unity 2022.3.22f1 Editor with SDK 3.10.6, with no failures or skips. These include the 63 public shader-list cases plus separate SDK, AAO, Gesture, native-asset, media, and continuation checks. All 30 package self-tests also passed. [Public cases and package identity](Tests/Results/2.0.5-Validation/summary.json). The public-case report is the genuine Test Framework result collected through the Editor connection; it is not an XML export or a GitHub Actions Unity run.
 
@@ -108,6 +122,17 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.6 - Recovery Fidelity and Validation
+
+- Repairs Controller masks, empty motions, Behaviour references, and recovered clip-name handling while preserving existing asset identities and later user edits.
+- Distinguishes Avatar and World inputs using their declared format and internal bundle/SDK evidence before applying dedicated recovery steps.
+- Preserves supported image faces, mip levels, settings, references, and audio settings, and improves additional restoration of the targeted original objects.
+- Avoids an Editor crash during additional recovery of Worlds containing large Mesh data. Retains complete payload comparisons and rejects invalid saved-field matches.
+- Keeps Manual as the default, with Automatic in Settings and the existing Additional Recovery entry in File Recovery and Recovery History. Modular Avatar and NDMF remain optional.
+- The C13 Editor DLL passed 218 targeted EditMode cases, 50 focused Mesh cases, and 30 package self-tests. The six-Avatar and original-object evidence from C12 remains separately identified.
+
+This is an unpublished local candidate. Avatar GUI/save/reimport and W03/W04 World continuation/save/reimport checks are complete within the documented scope. Original shaders/custom scripts, full rendering/playback, and VRChat runtime remain separate limits. No universal 99% recovery or ten-minute guarantee is made. Existing Shader Lists, manual shader assignment, SDK reference correction, and project dependencies remain compatible.
 
 ### Version 2.0.5 - Standard and Supplemental Recovery
 
