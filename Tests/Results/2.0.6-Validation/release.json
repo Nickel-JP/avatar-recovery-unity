@@ -1,0 +1,22 @@
+{
+  "version": "2.0.6",
+  "unityVersion": "2022.3.22f1",
+  "packageSha256": "a58382cba8e573068342a9b09551b0c4bcfcd7cb8cfe2f0540cd3c5e7d8db580",
+  "dllSha256": "0a659a9ea16c085d3fc46f85534b0aa455c271e291c94a4c457b742dad612744",
+  "editMode": {
+    "Avatar": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    "World": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "packageSelfTestsPassed": 30,
+  "scope": "The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing."
+}

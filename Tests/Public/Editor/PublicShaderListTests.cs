@@ -17,7 +17,7 @@ namespace AvatarRecovery.PublicTests
     {
         private const string PackageId = "com.nickel-jp.avatar-recovery";
         private const string ExpectedVersion = "2.0.6";
-        private const string ExpectedDllSha256 = "e77bcfea5b1f680b7f67e1a77bc6ce264f941a315976d18daff1a74c9905b00c";
+        private const string ExpectedDllSha256 = "0a659a9ea16c085d3fc46f85534b0aa455c271e291c94a4c457b742dad612744";
         private const string FolderPrefix = "Assets/__AvatarRecoveryPublicTests_";
         private const string Header = "MaterialName,MaterialPath,OriginalShaderName,RenderQueue,ShaderDefaultQueue,ShaderVersion\n";
         private const int OriginalQueue = 2100;

@@ -6,10 +6,15 @@
 - Distinguishes Avatar and World inputs using their declared format and internal bundle/SDK evidence before applying dedicated recovery steps.
 - Preserves supported image faces, mip levels, settings, references, and audio settings, and improves additional restoration of the targeted original objects.
 - Avoids an Editor crash during additional recovery of Worlds containing large Mesh data. Retains complete payload comparisons and rejects invalid saved-field matches.
-- Keeps Manual as the default, with Automatic in Settings and the existing Additional Recovery entry in File Recovery and Recovery History. Modular Avatar and NDMF remain optional.
-- The C13 Editor DLL passed 218 targeted EditMode cases, 50 focused Mesh cases, and 30 package self-tests. The six-Avatar and original-object evidence from C12 remains separately identified.
+- Shows the recorded VRCA or VRCW build platform in the console. Conflicting or unreadable records show Unknown.
+- Improves animation clip and audio recovery. Saved results remain available when individual assets need review.
+- Restores the English Additional Recovery prompt after successful standard recovery. Optional texture checks remain in the English console and report. Missing references and incomplete required assets still receive a review notice.
+- Keeps Shader Lists and manual shader assignment available. Settings retain Manual as the default for supplemental recovery.
+- Rechecks saved Avatar and World output paths before starting recovery when the fields were left unchanged.
 
-This is an unpublished local candidate. Avatar GUI/save/reimport and W03/W04 World continuation/save/reimport checks are complete within the documented scope. The aggregate source-integrity flag remains false for W03/W04 because each source retains two null-script objects; these are not counted as recovered. Original shaders/custom scripts, full rendering/playback, and VRChat runtime remain separate limits. No universal 99% recovery or ten-minute guarantee is made. Existing Shader Lists, manual shader assignment, SDK reference correction, and project dependencies remain compatible.
+The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing.
+
+Original shaders, custom scripts, and full rendering or playback may require manual work. Close Unity, refresh the repository in VCC or ALCOM, then update AvatarRecovery to 2.0.6.
 
 ## Version 2.0.5 - Standard and Supplemental Recovery
 

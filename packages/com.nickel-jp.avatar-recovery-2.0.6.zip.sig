@@ -1,11 +1,11 @@
 {
   "format": "AvatarRecovery detached signature v1",
   "algorithm": "RSA-SHA256-PKCS1",
-  "signedAtUtc": "2026-12-12T04:04:06.5277622Z",
+  "signedAtUtc": "2026-12-14T00:12:58.4365770Z",
   "target": "packages/com.nickel-jp.avatar-recovery-2.0.6.zip",
-  "targetSha256": "5e85d6f905e2fe5a493fa456771153493a052e55d2d07c043d942764e9dfad72",
+  "targetSha256": "a58382cba8e573068342a9b09551b0c4bcfcd7cb8cfe2f0540cd3c5e7d8db580",
   "signerCertificate": "certificates/avatar-recovery-self-signed-code-signing.cer",
   "signerCertificatePem": "certificates/avatar-recovery-self-signed-code-signing.cer.pem",
   "signerThumbprint": "960260D2C8E24599FD3BC639F393733DE07997E2",
-  "signatureBase64": "Syvx7Q6HmGqXPVOaWQpXRd+zaYhV5v5yrDjSEZ6lZjTYmfAeVTeFtSKVedSjkxZOq4HXdhfQitvq6mque69g3ufnVWF1TFg9ErKotwbLI2mEG/uYK/T9CbKxCHnRRWz0BT9L56VbP/UluQokY3jEj+F+bSRhHTaVd6DSWBs87OQTsEtrHx9P8zpQZLPljwwAPpVqRxoAEoz8PEZ56dEJiKVSqYnHkzsS/D4lk6vOSMd8/7kb+uoDqzIYOzFAPXANC6awwsXAKaTLuuRyVMSxhzEavvOIIV9lPA4lmZXLaq1Bzkx0mJg8spgm0FnPEv7DYUHK2AGktqU5iSId7ZByUrzi2FcUYG18U8gwhkaKAaENpuo49Iui/xwlh9TmeNHJboYA4fOX5AUKNlDu5VkxvB6ryfuCmzIMulnqbzt43HXgRO+qWBetAB4ULkOH4NikuAunGg7b4h57RRUBN9YrFE5WZImtzFV2lcsXgc095j+vseMf63g/DKXpIsDG26/o"
+  "signatureBase64": "cYBMNNfJjSRxIkCENhlRr6QxykEsEqt8IUISOgm55t6VBI3sGZxRRvK9onOyP/4yxeYdL6Ao+itmI8eNEsy7LLOMAQW83B/XqVlad8m9t74/WGWDrLWn4RfZb02eQLNVcCXJseWPWVzMYvV/Zg5QHDMy+vzJeGEHbwKIdPbFD/MJK/ddj4GBMmGVpftICdviIG3OVwWEThEsWWkDoGRB3W9NmkZAgB1OEkk4HSSkgVIejtOX4U7Aa6plL6NloiSPAKoHouiD5N/MyeLX2zkuBRbYC/akgZ8mqrV6NxrDWUGxC8hqLIe1clJhoe1FgFCL9G9OKKbHkLWy8xlcO6moU4gKTlSuBr2ElAvXcIa7h8TNFkYPnQvA6Bbi8xtsKvbhF5CXmKKEhvYDpmi2WhSV7+1GOzrz4/gvIyXZDgHe4f8y/XOeZU0yIVBoAKnfZQnKhMkgBC5Ka59voRf1sf/6Yy5Jirn+qVA0l1mEcMktlRBKemHhcCfvyroXrTjyKGHW"
 }

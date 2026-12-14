@@ -2,9 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**Local release candidate 2.0.6** · [Published stable version 2.0.5](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.5) · [Update history](#update-history)
-
-This candidate has not been published. Local validation and publication are separate steps.
+**[Stable release 2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6)** · [Update history](#update-history)
 
 ## Install
 
@@ -16,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-For the published stable release, refresh the repository and select **2.0.5**. Version 2.0.6 is currently a local candidate.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.6**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -74,6 +72,10 @@ The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.6
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
 
+The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing. [Release validation](Tests/Results/2.0.6-Validation/release.json).
+
+The following C12 and C13 results cover earlier builds of 2.0.6.
+
 The C13 candidate passed 218 targeted EditMode cases in one genuine Unity Test Framework run with Unity 2022.3.22f1 and SDK 3.10.6. Failures, skips, and inconclusive results were zero, and persistent Assets were clean before and after the run. The cases include the 63 public shader-list tests. An additional 50 focused Mesh cases and all 30 package self-tests passed. [Public cases and exact binary identity](Tests/Results/2.0.6-Validation/summary.json).
 
 The fixed C12 evidence covers supplemental recovery for six Avatar inputs, the original 69-item investigation cohort, all 96 runtime-clip cases, 100 distinct selected clips, 573 Renderers, and all 380 audio payload/settings checks. These cohorts overlap and must not be added together. The original ten targeted objects also passed explicit reimport and comparison-only rebundling checks. C12 evidence is retained as evidence for that candidate; final-candidate impact checks are reported separately.
@@ -129,12 +131,17 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 - Distinguishes Avatar and World inputs using their declared format and internal bundle/SDK evidence before applying dedicated recovery steps.
 - Preserves supported image faces, mip levels, settings, references, and audio settings, and improves additional restoration of the targeted original objects.
 - Avoids an Editor crash during additional recovery of Worlds containing large Mesh data. Retains complete payload comparisons and rejects invalid saved-field matches.
-- Keeps Manual as the default, with Automatic in Settings and the existing Additional Recovery entry in File Recovery and Recovery History. Modular Avatar and NDMF remain optional.
-- The C13 Editor DLL passed 218 targeted EditMode cases, 50 focused Mesh cases, and 30 package self-tests. The six-Avatar and original-object evidence from C12 remains separately identified.
+- Shows the recorded VRCA or VRCW build platform in the console. Conflicting or unreadable records show Unknown.
+- Improves animation clip and audio recovery. Saved results remain available when individual assets need review.
+- Restores the English Additional Recovery prompt after successful standard recovery. Optional texture checks remain in the English console and report. Missing references and incomplete required assets still receive a review notice.
+- Keeps Shader Lists and manual shader assignment available. Settings retain Manual as the default for supplemental recovery.
+- Rechecks saved Avatar and World output paths before starting recovery when the fields were left unchanged.
 
-This is an unpublished local candidate. Avatar GUI/save/reimport and W03/W04 World continuation/save/reimport checks are complete within the documented scope. Original shaders/custom scripts, full rendering/playback, and VRChat runtime remain separate limits. No universal 99% recovery or ten-minute guarantee is made. Existing Shader Lists, manual shader assignment, SDK reference correction, and project dependencies remain compatible.
+The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing.
 
-### Version 2.0.5 - Standard and Supplemental Recovery
+Original shaders, custom scripts, and full rendering or playback may require manual work. Close Unity, refresh the repository in VCC or ALCOM, then update AvatarRecovery to 2.0.6.
+
+## Version 2.0.5 - Standard and Supplemental Recovery
 
 - Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
 - Adds an always-visible Additional Recovery section in File Recovery. Select an earlier result and continue without reopening the completion dialog; recovery-history entries retain the same action.

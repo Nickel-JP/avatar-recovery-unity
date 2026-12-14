@@ -33,11 +33,11 @@ $cert.Thumbprint
 
 The two thumbprints must match. A self-signed certificate may show as untrusted on Windows. A missing signature, a hash mismatch, or a different signer means the check failed.
 
-The local 2.0.6 candidate has not been published or tagged. Its local distribution checks are separate from release-tag verification.
+Verify the signed v2.0.6 tag against the merge commit before checking the downloaded files.
 
 ## Release tag verification keys
 
-Published versions 2.0.4 and 2.0.5 use the [current release-tag public key](certificates/avatar-recovery-release-tag-signing-key.pub), with fingerprint `SHA256:oCJIZOFq17VJDreS1VEy7Bjd7yV9L07rWaQGKWLmkSI`. The [allowed signers](certificates/avatar-recovery-release-tag-allowed-signers) also retain the [previous public key](certificates/avatar-recovery-release-tag-signing-key-legacy.pub) for historical tags.
+Published versions 2.0.4, 2.0.5 and 2.0.6 use the [current release-tag public key](certificates/avatar-recovery-release-tag-signing-key.pub), with fingerprint `SHA256:oCJIZOFq17VJDreS1VEy7Bjd7yV9L07rWaQGKWLmkSI`. The [allowed signers](certificates/avatar-recovery-release-tag-allowed-signers) also retain the [previous public key](certificates/avatar-recovery-release-tag-signing-key-legacy.pub) for historical tags.
 
 This tag-key update does not change the VPM repository URL, package ID, package code-signing certificate, or update-notification signing identities. Existing VCC and ALCOM repository registrations remain valid.
 
