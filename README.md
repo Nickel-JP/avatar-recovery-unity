@@ -137,10 +137,6 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 - Keeps Shader Lists and manual shader assignment available. Settings retain Manual as the default for supplemental recovery.
 - Rechecks saved Avatar and World output paths before starting recovery when the fields were left unchanged.
 
-The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing.
-
-Original shaders, custom scripts, and full rendering or playback may require manual work. Close Unity, refresh the repository in VCC or ALCOM, then update AvatarRecovery to 2.0.6.
-
 ## Version 2.0.5 - Standard and Supplemental Recovery
 
 - Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
