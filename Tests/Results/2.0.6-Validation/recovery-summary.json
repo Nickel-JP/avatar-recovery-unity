@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 2,
+  "version": "2.0.6",
+  "status": "local-pre-push-validation-complete",
+  "published": false,
+  "finalCandidate": "C13",
+  "candidateEvidenceKeptSeparate": true,
+  "retainedC12AvatarScope": {
+    "inputs": 6,
+    "originalInvestigationItems": 69,
+    "runtimeClips": 96,
+    "uniqueSelectedClips": 100,
+    "renderers": 573,
+    "audioPayloadAndSourceSettings": 380,
+    "originalTenExplicitReimportAndComparisonOnlyRebundle": true,
+    "overlappingCohortsMustNotBeAdded": true
+  },
+  "retainedAvatarStandardTimings": [
+    {
+      "alias": "V01",
+      "normalCandidate": "C9",
+      "normalMs": 471647,
+      "withinTenMinuteGuideline": true,
+      "capacityIntervention": false
+    },
+    {
+      "alias": "V02",
+      "normalCandidate": "C9",
+      "normalMs": 456279,
+      "withinTenMinuteGuideline": true,
+      "capacityIntervention": false
+    },
+    {
+      "alias": "V03",
+      "normalCandidate": "C9",
+      "normalMs": 983054,
+      "withinTenMinuteGuideline": false,
+      "capacityIntervention": false
+    },
+    {
+      "alias": "V04",
+      "normalCandidate": "C9",
+      "normalMs": 1610684,
+      "withinTenMinuteGuideline": false,
+      "capacityIntervention": true
+    },
+    {
+      "alias": "V05",
+      "normalCandidate": "C9",
+      "normalMs": 498728,
+      "withinTenMinuteGuideline": true,
+      "capacityIntervention": false
+    },
+    {
+      "alias": "Original18",
+      "normalCandidate": "C9",
+      "normalMs": 393367,
+      "withinTenMinuteGuideline": true,
+      "capacityIntervention": false
+    }
+  ],
+  "retainedC12AvatarSupplementalTimings": [
+    {
+      "alias": "V01",
+      "candidate": "C12",
+      "elapsedMs": 463037,
+      "sourceEvidencePreserved": true
+    },
+    {
+      "alias": "V02",
+      "candidate": "C12",
+      "elapsedMs": 451689,
+      "sourceEvidencePreserved": true
+    },
+    {
+      "alias": "V03",
+      "candidate": "C12",
+      "elapsedMs": 655390,
+      "sourceEvidencePreserved": true
+    },
+    {
+      "alias": "V04",
+      "candidate": "C12",
+      "elapsedMs": 296707,
+      "sourceEvidencePreserved": true
+    },
+    {
+      "alias": "V05",
+      "candidate": "C12",
+      "elapsedMs": 450202,
+      "sourceEvidencePreserved": true
+    },
+    {
+      "alias": "Original18",
+      "candidate": "C12",
+      "elapsedMs": 275001,
+      "sourceEvidencePreserved": true
+    }
+  ],
+  "fiveInputNormalStatistics": {
+    "candidate": "C9",
+    "count": 5,
+    "meanMs": 804078.4,
+    "maximumMs": 1610684,
+    "overGuidelineAliases": [
+      "V03",
+      "V04"
+    ],
+    "uninterruptedCount": 4,
+    "uninterruptedMeanMs": 602427,
+    "uninterruptedMaximumMs": 983054,
+    "uniformUninterruptedMeasurement": false
+  },
+  "w03": {
+    "normalCandidate": "C11",
+    "normalMs": 5367393,
+    "supplementalCandidate": "C13",
+    "supplementalMs": 1868470,
+    "sourceObjects": 17423,
+    "meshSourceFieldsVerified": 1002,
+    "meshStoredFlagCompatibilityVerified": 6,
+    "allOriginalMeshFieldsVerified": 1008,
+    "sceneSaveReimportPassed": true,
+    "completeSceneContentEquivalenceEstablished": false,
+    "remainingUnresolvedObjects": 2,
+    "nativeCanonicalChecksAreSeparate": true,
+    "transientIlppIssueRecoveredByUnityRetry": true,
+    "sourceDataIntegrityVerified": false,
+    "sourceMediaIntegrityVerified": true,
+    "sourceReferenceInventoryVerified": true,
+    "unresolvedNullScriptSourceObjects": 2,
+    "unresolvedObjectsPredateSupplementalRecovery": true,
+    "wholeBundleSourceIntegrityEstablished": false,
+    "nativeCanonicalFullMatches": 0,
+    "nativeStageBeforeSourceFieldFallback": {
+      "NativeSourceMatchedCount": 1021,
+      "VerifiedCount": 0,
+      "UnverifiedCount": 17039,
+      "UnresolvedCount": 6
+    }
+  },
+  "c13AvatarGui": {
+    "alias": "Original18",
+    "standardEightStageMs": 382645,
+    "standardGuiBatchMs": 427022,
+    "supplementalInputMs": 282098,
+    "supplementalGuiBatchMs": 414089,
+    "permanentAdditionalEntryUsed": true,
+    "prefabBodyAndMetaUnchangedAcrossSupplemental": true,
+    "sourceIntegrityVerified": true,
+    "missingScripts": 0,
+    "preferencesRestored": 11,
+    "sceneRestored": true,
+    "optionalMAandNDMFDependenciesRemoved": true,
+    "worldCliConcurrent": true,
+    "uniformUninterruptedPerformanceComparisonClaimed": false,
+    "explicitSaveReimportPassed": true,
+    "prefabLocalIdUnchanged": true,
+    "nodes": 654,
+    "renderers": 14,
+    "missingScriptsAfterExplicitReimport": 0
+  },
+  "qualityPreservingNormalGuidelineMs": 600000,
+  "universalRecoveryPercentageEstablished": false,
+  "completeRenderingPlaybackOrVrchatRuntimeEstablished": false,
+  "pending": [],
+  "w04": {
+    "normalCandidate": "C13",
+    "normalMs": 4804609,
+    "supplementalCandidate": "C13",
+    "supplementalMs": 1739605,
+    "sourceObjects": 21010,
+    "meshObjects": 1009,
+    "meshStatusCounts": {
+      "SerializedSourceFieldsVerified": 1003,
+      "MeshStorageFieldsVerified": 6
+    },
+    "sourceDataIntegrityVerified": false,
+    "sourceMediaIntegrityVerified": true,
+    "sourceReferenceInventoryVerified": true,
+    "sourceBindingVerified": true,
+    "unresolvedNullScriptSourceObjects": 2,
+    "unresolvedObjectsPredateSupplementalRecovery": true,
+    "wholeBundleSourceIntegrityEstablished": false,
+    "targetRouteVerified": true,
+    "sceneSaveReimportPassed": true,
+    "inspectorCountsAndReferencesEqual": true,
+    "completeSceneContentEquivalenceEstablished": false,
+    "nativeCanonicalFullMatches": 4,
+    "nativeCanonicalChecksAreSeparate": true,
+    "remainingUnresolvedObjects": 2,
+    "statusCounts": {
+      "SourcePreserved": 211,
+      "MaterialShaderListVerified": 587,
+      "BuiltinReferenceConfirmed": 1,
+      "UserEditedPreserved": 33,
+      "NativeTextureExactVerified": 415,
+      "NativeTextureReferenceIncomplete": 7,
+      "SerializedSourceFieldsVerified": 15354,
+      "MeshStorageFieldsVerified": 6,
+      "AnimationRuntimeCurvesVerified": 30,
+      "NativeContentVerified": 4,
+      "OutputIdentityConfirmed": 1478,
+      "NativeTextureLosslessDecodedVerified": 2,
+      "SignedZeroNormalizedVerified": 2693,
+      "ControllerRuntimeGraphVerified": 10,
+      "MediaPayloadVerified": 9,
+      "ParticleConstantDelayVerified": 17,
+      "ParticleDefaultStreamsVerified": 151,
+      "Unresolved": 2
+    },
+    "normalWithinTenMinuteGuideline": false,
+    "simultaneousUserApplicationsActive": true,
+    "uniformUninterruptedBenchmarkClaimed": false,
+    "nativeStageBeforeSourceFieldFallback": {
+      "NativeSourceMatchedCount": 1054,
+      "VerifiedCount": 4,
+      "UnverifiedCount": 20568,
+      "UnresolvedCount": 8
+    },
+    "normalStagesMs": {
+      "source-inventory": 757261,
+      "assetripper-core": 2336469,
+      "media-decode": 163942,
+      "media-recovery": 46189,
+      "readable-input": 1254047,
+      "native-supplement": 42304,
+      "bundle-fallback": 194008,
+      "finalization": 10386
+    },
+    "normalCliWallMs": 4894006,
+    "additionalCliWallMs": 1793041,
+    "productAndCliClocksKeptSeparate": true
+  },
+  "finalPackageSha256": "5e85d6f905e2fe5a493fa456771153493a052e55d2d07c043d942764e9dfad72",
+  "localPreparationComplete": true,
+  "publicRepositoryConsistencyPassed": true,
+  "updateSignatureRejectionChecks": 2,
+  "publicationStepsPerformed": false,
+  "publicationAuthorized": false
+}

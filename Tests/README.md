@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.5 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.6 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.5-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.6-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -28,6 +28,10 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing. [Release validation](Results/2.0.6-Validation/release.json).
+
+The [2.0.6 C13 local Editor result](Results/2.0.6-Validation/summary.json) records all 218 targeted cases passed in one genuine NUnit run, including the 63 public cases. Failures, skips, and inconclusive cases were zero. No independent public-only run or GitHub Actions Unity execution is claimed. A further 50 focused Mesh checks and 30 package self-tests passed separately. [Individual public cases](Results/2.0.6-Validation/public-cases.json) and [recovery scope](Results/2.0.6-Validation/recovery-summary.json) retain the artifact identities and limits. Avatar GUI/save/reimport and W03/W04 World continuation/save/reimport passed within the reported scope. The final documentation-only ZIP is tied to the same tested DLL; its changed ZIP identity is recorded separately.
 
 The [2.0.5 local Editor result](Results/2.0.5-Validation/summary.json) records 63 public cases passed, 0 failed, and 0 skipped against the signed DLL with SDK 3.10.6. It was collected through the Unity Test Framework Editor connection inside a 177-case local run. [Individual public cases](Results/2.0.5-Validation/public-cases.json). An NUnit XML export and a GitHub Actions Unity run are not claimed for this record.
 
@@ -43,7 +47,7 @@ The [local 1.2.27 snapshot](Results/1.2.27-20261026/summary.json) from 2026-10-2
 
 The [1.2.26 snapshot](Results/1.2.26-20261024/summary.json) retains its 63-test result. Two additional Texture2DArray checks passed separately against that signed package.
 
-The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.5; use the corresponding repository revision to repeat an older suite.
+The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.6; use the corresponding repository revision to repeat an older suite.
 
 This is not the historical 517-test suite. It does not cover real-avatar recovery, large real-world-bundle completion, repeated-run memory use, original shader-file version extraction, GUI operation or appearance, SDK lower-bound decisions, or recovery from an operating-system file-write denial. Clicking Continue / Cancel on the large-file warning has not been tested in the final package's GUI. Historical local tests using private input remain separate evidence.
 

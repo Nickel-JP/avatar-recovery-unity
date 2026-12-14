@@ -1,5 +1,21 @@
 # AvatarRecovery Update History
 
+## Version 2.0.6 - Recovery Fidelity and Validation
+
+- Repairs Controller masks, empty motions, Behaviour references, and recovered clip-name handling while preserving existing asset identities and later user edits.
+- Distinguishes Avatar and World inputs using their declared format and internal bundle/SDK evidence before applying dedicated recovery steps.
+- Preserves supported image faces, mip levels, settings, references, and audio settings, and improves additional restoration of the targeted original objects.
+- Avoids an Editor crash during additional recovery of Worlds containing large Mesh data. Retains complete payload comparisons and rejects invalid saved-field matches.
+- Shows the recorded VRCA or VRCW build platform in the console. Conflicting or unreadable records show Unknown.
+- Improves animation clip and audio recovery. Saved results remain available when individual assets need review.
+- Restores the English Additional Recovery prompt after successful standard recovery. Optional texture checks remain in the English console and report. Missing references and incomplete required assets still receive a review notice.
+- Keeps Shader Lists and manual shader assignment available. Settings retain Manual as the default for supplemental recovery.
+- Rechecks saved Avatar and World output paths before starting recovery when the fields were left unchanged.
+
+The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing.
+
+Original shaders, custom scripts, and full rendering or playback may require manual work. Close Unity, refresh the repository in VCC or ALCOM, then update AvatarRecovery to 2.0.6.
+
 ## Version 2.0.5 - Standard and Supplemental Recovery
 
 - Separates standard restoration from the optional supplemental pass and detailed validation. Manual is the default; Automatic is available in Settings.
@@ -477,7 +493,7 @@ This update adds `.vrcp` as a formal third recovery type while preserving the ex
 
 This update fixes a Windows path-length failure where `Shaders.txt` could be generated but `MaterialShaderMap.txt` / `.csv` failed with `DirectoryNotFoundException` in long VCC project paths.
 
-- Changed restored folder and prefab names to a shorter, identifiable format such as `Drakepq [avtr_0cb6582b]`.
+- Changed restored folder and prefab names to a shorter, identifiable format such as `AvatarName [avtr_XXXXXXXX]` (placeholder values).
 - Meaningful source names keep the avatar name and author when available; weak placeholder names such as `___`, `__data`, or `Unknown` are omitted.
 - Added warnings when a restored name exceeds 80 characters or when a generated report path exceeds 240 characters. The restore continues after warning.
 - Changed newly generated shader report folders to fixed `_ShaderReport` folders to avoid duplicated long names like `RestoredName of Shaders`.
