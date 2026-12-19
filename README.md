@@ -127,8 +127,6 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ### Version 2.0.7 - Editor update
 
-## What's New
-
 - **Added AvatarLockPicker**
   Select a folder restored with AvatarRecover to detect and analyze lock systems within the avatar and find the passcode.
 - **Added CopyrightCheckBypass**
