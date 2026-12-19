@@ -127,8 +127,12 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ### Version 2.0.7 - Editor update
 
-- Added new feature "AvatarLockPicker": By selecting the folder restored via AvatarRecover, it detects and analyzes any lock system included in the avatar to identify the passcode.
-- Introduced "CopyrightCheckBypass": Bypasses the copyright agreement prompt during upload without displaying it. This feature can be toggled on or off in the settings.
+## What's New
+
+- **Added AvatarLockPicker**
+  Select a folder restored with AvatarRecover to detect and analyze lock systems within the avatar and find the passcode.
+- **Added CopyrightCheckBypass**
+  Bypasses the copyright confirmation prompt during upload without displaying it. This option can be toggled on or off in Settings.
 
 ### Version 2.0.6 - Recovery Fidelity and Validation
 
