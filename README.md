@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6)** · [Update history](#update-history)
+**[Stable release 2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.6**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.7**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -53,7 +53,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.6 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.6.sha256.txt)
+- [2.0.7 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.7.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -124,6 +124,12 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.7 - Editor update
+
+- Keeps initial VRChat SDK consent under the user's control.
+- Retains the Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0 requirements from 2.0.6.
+- Compiled with Unity 2022.3.22f1 and passed all 30 package self-tests. End-to-end Avatar and World recovery tests were not repeated for this release.
 
 ### Version 2.0.6 - Recovery Fidelity and Validation
 

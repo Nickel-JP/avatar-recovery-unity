@@ -1,5 +1,11 @@
 # AvatarRecovery Update History
 
+## Version 2.0.7 - Editor update
+
+- Keeps initial VRChat SDK consent under the user's control.
+- Retains the Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0 requirements from 2.0.6.
+- Compiled with Unity 2022.3.22f1 and passed all 30 package self-tests. End-to-end Avatar and World recovery tests were not repeated for this release.
+
 ## Version 2.0.6 - Recovery Fidelity and Validation
 
 - Repairs Controller masks, empty motions, Behaviour references, and recovered clip-name handling while preserving existing asset identities and later user edits.
