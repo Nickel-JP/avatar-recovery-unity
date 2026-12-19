@@ -127,9 +127,8 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ### Version 2.0.7 - Editor update
 
-- Keeps initial VRChat SDK consent under the user's control.
-- Retains the Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0 requirements from 2.0.6.
-- Compiled with Unity 2022.3.22f1 and passed all 30 package self-tests. End-to-end Avatar and World recovery tests were not repeated for this release.
+- Added new feature "AvatarLockPicker": By selecting the folder restored via AvatarRecover, it detects and analyzes any lock system included in the avatar to identify the passcode.
+- Introduced "CopyrightCheckBypass": Bypasses the copyright agreement prompt during upload without displaying it. This feature can be toggled on or off in the settings.
 
 ### Version 2.0.6 - Recovery Fidelity and Validation
 
