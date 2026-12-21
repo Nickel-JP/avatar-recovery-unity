@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.8 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.9 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.8-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.9-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -28,6 +28,8 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The signed 2.0.9 ZIP passed all 63 EditMode tests on Windows with Unity 2022.3.22f1 and VRChat Avatars SDK 3.10.5. No tests failed or were skipped. Recovery tests with local data are separate from this suite.
 
 The 2.0.8 release ZIP passed all 63 EditMode tests locally on Windows with Unity 2022.3.22f1 and VRChat Avatars SDK 3.10.5. No tests failed or were skipped. The suite checks the signed package and shader operations. Recovery timing and World data were tested separately.
 
