@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.6 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.8 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.6-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.8-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -28,6 +28,8 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The 2.0.8 release ZIP passed all 63 EditMode tests locally on Windows with Unity 2022.3.22f1 and VRChat Avatars SDK 3.10.5. No tests failed or were skipped. The suite checks the signed package and shader operations. Recovery timing and World data were tested separately.
 
 The signed 2.0.6 release package passed 15 targeted Unity EditMode tests in an Avatar project and 15 in a World project on Unity 2022.3.22f1, plus 30 package self-tests. The Editor tests covered completion messages, review notices, console text and output paths. They replayed a recorded warning with ten pending texture checks. They did not repeat full bundle restoration or VRChat runtime testing. [Release validation](Results/2.0.6-Validation/release.json).
 
@@ -67,4 +69,6 @@ Before dispatching it, supply a Windows x64 runner labeled `avatar-recovery-unit
 .\Build\Test-UpdateManifest.ps1
 ```
 
-These checks reject disagreement between the first version entry in the README, CI, package manifests, index, and update metadata. They also reject reintroduced 1.3.x ZIP/signature files, missing or mismatched indexed packages, and a package directory above 1,024,000,000 bytes. Signature verification includes modified-signature rejection cases. None of these checks substitutes for Unity functional testing.
+These checks reject disagreement between the first version entry in the README, CI, package manifests, index, and update metadata. They also reject reintroduced 1.3.x ZIP/signature files and missing or mismatched indexed packages. Signature verification includes modified-signature rejection cases. None of these checks substitutes for Unity functional testing.
+
+The repository check allows up to 1,073,741,824 bytes (1 GiB) of ZIP files under `packages/`, including unindexed versions. Check the full published site separately against the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
