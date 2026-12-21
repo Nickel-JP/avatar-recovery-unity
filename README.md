@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7)** · [Update history](#update-history)
+**[Stable release 2.0.8](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.8)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.7**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.8**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -53,7 +53,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.7 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.7.sha256.txt)
+- [2.0.8 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.8.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -124,6 +124,17 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.8 - Recovery stability and asset fidelity
+
+- Removes a bundled Editor plug-in. During recovery testing, the installed package stayed in its original folder. Unrelated Unity assemblies no longer reference the Editor assembly automatically.
+- Restores the Cubemap reference in supported World lighting data. Ambiguous references are preserved and reported for review.
+- Splits long scans across Editor updates and distinguishes cancellation from a failed recovery.
+- Supports Windows, Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0. Close Unity, refresh the repository in VCC or ALCOM and select **2.0.8**.
+
+**Verification.** All 30 package self-tests and 63 local EditMode tests passed. Two Avatar inputs and one World input completed both recovery passes. The Avatar cancellation and retry test passed. No CS0006 errors were observed in these runs. The World reopened with its scene descriptor and object placement intact.
+
+**Known limitations.** Large projects can still pause during additional recovery. The longest observed gaps between Editor updates were 3.436 seconds and 0.945 seconds for the two Avatar inputs. One restored BlendShape clip still had a small interpolation difference near a zero-value hold. The recovery runs included warnings. Review the recovery report and check animation playback before publishing recovered content.
 
 ### Version 2.0.7 - Editor update
 

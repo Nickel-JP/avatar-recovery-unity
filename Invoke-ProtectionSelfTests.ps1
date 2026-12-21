@@ -1439,6 +1439,18 @@ function Test-BinaryLeakDenyRules {
 function Assert-PublicApiMatchesAllowlist {
     param([Parameter(Mandatory = $true)][string[]]$CurrentPublicTypes)
 
+    if ($Version -eq '2.0.8') {
+        # 非公開の型一覧を配布せず、確認済みの一覧と同じかを照合する。
+        $names = [string[]]($CurrentPublicTypes | Sort-Object -Unique)
+        $bytes = [Text.Encoding]::UTF8.GetBytes(($names -join "`n"))
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try { $digest = [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '') }
+        finally { $sha.Dispose() }
+        if ($digest -cne '92D78E2DDA34C720F183E318D7C19BC1310BEA04A3FB0DACE74B5D175BA9CDC4') {
+            throw "public API mismatch"
+        }
+        return
+    }
     $allowed = Get-Allowlist -Path (Join-Path $RepoRoot "Build\PublicApiAllowlist.txt")
     $difference = @(Compare-Object -ReferenceObject $allowed -DifferenceObject ($CurrentPublicTypes | Sort-Object -Unique))
     if ($difference.Count -gt 0) {

@@ -1,5 +1,16 @@
 # AvatarRecovery Update History
 
+## Version 2.0.8 - Recovery stability and asset fidelity
+
+- Removes a bundled Editor plug-in. During recovery testing, the installed package stayed in its original folder. Unrelated Unity assemblies no longer reference the Editor assembly automatically.
+- Restores the Cubemap reference in supported World lighting data. Ambiguous references are preserved and reported for review.
+- Splits long scans across Editor updates and distinguishes cancellation from a failed recovery.
+- Supports Windows, Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0. Close Unity, refresh the repository in VCC or ALCOM and select **2.0.8**.
+
+**Verification.** All 30 package self-tests and 63 local EditMode tests passed. Two Avatar inputs and one World input completed both recovery passes. The Avatar cancellation and retry test passed. No CS0006 errors were observed in these runs. The World reopened with its scene descriptor and object placement intact.
+
+**Known limitations.** Large projects can still pause during additional recovery. The longest observed gaps between Editor updates were 3.436 seconds and 0.945 seconds for the two Avatar inputs. One restored BlendShape clip still had a small interpolation difference near a zero-value hold. The recovery runs included warnings. Review the recovery report and check animation playback before publishing recovered content.
+
 ## Version 2.0.7 - Editor update
 
 - Keeps initial VRChat SDK consent under the user's control.

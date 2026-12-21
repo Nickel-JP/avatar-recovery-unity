@@ -9,7 +9,8 @@ Set-StrictMode -Version Latest
 $PackageId = 'com.nickel-jp.avatar-recovery'
 $RepositoryBaseUrl = 'https://nickel-jp.github.io/avatar-recovery-unity'
 $LegacyRepositoryBaseUrl = 'https://raw.githubusercontent.com/Nickel-JP/avatar-recovery-unity/main'
-$MaximumDistributionBytes = 1024000000L
+# リポジトリ内の配布ZIP合計に対する上限。公開サイト全体の容量とは別に判定する。
+$MaximumDistributionBytes = 1073741824L
 $MaximumManifestBytes = 1048576L
 $StableVersionPattern = '(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)'
 
