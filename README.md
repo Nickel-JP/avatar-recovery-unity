@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.8](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.8)** · [Update history](#update-history)
+**[Stable release 2.0.9](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.9)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.8**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.9**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -53,7 +53,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.8 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.8.sha256.txt)
+- [2.0.9 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.9.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -124,6 +124,16 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.9 - Smoother recovery and reference checks
+
+- Keeps the Editor responsive during more of additional recovery by splitting asset lookups, file checks and large texture comparisons across updates. Recovery time depends on the project.
+- Rechecks BlendShape interpolation near zero-value holds, preserves the original clip if a replacement fails and avoids redundant imports of unchanged textures.
+- Checks World preload references against Unity's built-in assets. Unresolved links remain visible in the recovery report.
+- Requires Windows, Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0. Close Unity, refresh the repository in VCC or ALCOM and select **2.0.9**.
+- The repository keeps the latest three versions in its VPM index. For the archived 2.0.5 ZIP and signature, use [GitHub Release v2.0.5](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.5) instead of the old Pages links.
+- The signed ZIP passed 30 package checks and 63 Unity EditMode tests. Normal and additional recovery completed for two avatars and a World. No CS0006 errors or unresolved World objects were reported. All 243 checked animation clips matched the reference output and all 432 material slots matched the original data.
+- Normal recovery is synchronous and can keep the Editor busy for several minutes. The longest update gaps during additional recovery were 573 ms and 528 ms for the avatars and 174 ms for the World. The World test ran in batch mode. The VCC and ALCOM interfaces were not tested.
 
 ### Version 2.0.8 - Recovery stability and asset fidelity
 
