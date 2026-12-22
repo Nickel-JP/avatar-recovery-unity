@@ -7,12 +7,20 @@ Save the ZIP and the [published code-signing certificate](certificates/avatar-re
 ## Check the ZIP checksum
 
 ```powershell
-$version = '2.0.9'
+$version = '2.0.10'
 $zip = "com.nickel-jp.avatar-recovery-$version.zip"
 Get-FileHash -LiteralPath $zip -Algorithm SHA256
 ```
 
 Compare the hash with the ZIP entry in the checksum file. Use the package only if the hashes match.
+
+## Verify World Events
+
+Use the matching release files in a single folder. Download the World Events TGZ and its .sig file, the main .sha256.txt and its .sig file, and the published .cer certificate. Obtain [Verify-WorldEvents.ps1](Build/Verify-WorldEvents.ps1) from a trusted checkout of this release. In PowerShell 7.2 or later, run the following command from that checkout with the download folder as the last argument.
+
+    ./Build/Verify-WorldEvents.ps1 -Version 2.0.10 -Flat -Directory 'C:\Downloads\AvatarRecovery'
+
+The verifier checks the certificate, the signatures on both the TGZ and the checksum file, and the TGZ entry in the signed checksum list. Stop if any check fails. The main ZIP signature alone covers only the ZIP.
 
 ## Check the DLL signature
 
@@ -33,11 +41,11 @@ $cert.Thumbprint
 
 The two thumbprints must match. A self-signed certificate may show as untrusted on Windows. A missing signature, a hash mismatch, or a different signer means the check failed.
 
-Verify the signed tag matching the download (for example, `v2.0.9`) against the release merge commit.
+Verify the signed tag matching the download (for example, `v2.0.10`) against the release merge commit.
 
 ## Release tag verification keys
 
-Published versions 2.0.4 through 2.0.9 use the [current release-tag public key](certificates/avatar-recovery-release-tag-signing-key.pub), with fingerprint `SHA256:oCJIZOFq17VJDreS1VEy7Bjd7yV9L07rWaQGKWLmkSI`. The [allowed signers](certificates/avatar-recovery-release-tag-allowed-signers) also retain the [previous public key](certificates/avatar-recovery-release-tag-signing-key-legacy.pub) for historical tags.
+Published versions 2.0.4 through 2.0.10 use the [current release-tag public key](certificates/avatar-recovery-release-tag-signing-key.pub), with fingerprint `SHA256:oCJIZOFq17VJDreS1VEy7Bjd7yV9L07rWaQGKWLmkSI`. The [allowed signers](certificates/avatar-recovery-release-tag-allowed-signers) also retain the [previous public key](certificates/avatar-recovery-release-tag-signing-key-legacy.pub) for historical tags.
 
 This tag-key update does not change the VPM repository URL, package ID, package code-signing certificate, or update-notification signing identities. Existing VCC and ALCOM repository registrations remain valid.
 

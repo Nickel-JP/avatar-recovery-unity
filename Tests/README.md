@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.9 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.10 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.9-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.10-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -28,6 +28,12 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The [local 2.0.10 run](Results/2.0.10-Validation/summary.json) passed 63 of 63 EditMode cases with SDK 3.10.5. The package manager checks used local folders. The optional TGZ was tested with Worlds SDK 3.10.6. A separate GUI test covered five avatars. Twenty inputs were checked with the bundled menu tool. Tests included disconnected assets, shared links, cycles and missing targets. The original authoring tools of the five avatars are unknown. Separately, SDK test builds from a known sample exercised the SDK alone, Modular Avatar 1.19.5, VRCFury 1.1545.0 and both with NDMF 1.15.3. The final package repeated the detailed tests for the two affected inputs.
+
+Gesture Manager 3.9.9 ran in Unity Play Mode. We manually operated the combined sample and used the emulator's control handlers for the full set of reachable controls. We checked parameter values separately from visible changes. Six buttons had no parameter name in the input. A further 30 menus were already outside the root hierarchy and were excluded from playback totals.
+
+We repeated both World passes on the final package with the external shader and video types installed. Four missing references accepted the matching shader in a temporary scene. We did not save those assignments or test mirror rendering. The two video clips had no matching player in the source scene or in the recovered scene. The original run and the follow-up are listed separately in the validation summary.
 
 The signed 2.0.9 ZIP passed all 63 EditMode tests on Windows with Unity 2022.3.22f1 and VRChat Avatars SDK 3.10.5. No tests failed or were skipped. Recovery tests with local data are separate from this suite.
 
@@ -51,7 +57,7 @@ The [local 1.2.27 snapshot](Results/1.2.27-20261026/summary.json) from 2026-10-2
 
 The [1.2.26 snapshot](Results/1.2.26-20261024/summary.json) retains its 63-test result. Two additional Texture2DArray checks passed separately against that signed package.
 
-The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.6; use the corresponding repository revision to repeat an older suite.
+The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.10; use the corresponding repository revision to repeat an older suite.
 
 This is not the historical 517-test suite. It does not cover real-avatar recovery, large real-world-bundle completion, repeated-run memory use, original shader-file version extraction, GUI operation or appearance, SDK lower-bound decisions, or recovery from an operating-system file-write denial. Clicking Continue / Cancel on the large-file warning has not been tested in the final package's GUI. Historical local tests using private input remain separate evidence.
 
@@ -73,4 +79,4 @@ Before dispatching it, supply a Windows x64 runner labeled `avatar-recovery-unit
 
 These checks reject disagreement between the first version entry in the README, CI, package manifests, index, and update metadata. They also reject reintroduced 1.3.x ZIP/signature files and missing or mismatched indexed packages. Signature verification includes modified-signature rejection cases. None of these checks substitutes for Unity functional testing.
 
-The repository check allows up to 1,073,741,824 bytes (1 GiB) of ZIP files under `packages/`, including unindexed versions. Check the full published site separately against the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+The repository check allows up to 1,610,612,736 bytes (1.5 GiB) of ZIP files under `packages/`, including unindexed versions. Check the full published site separately against the [GitHub Pages size limit](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
