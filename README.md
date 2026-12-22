@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.10](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.10)** · [Update history](#update-history)
+**[Stable release 2.0.11](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.11)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,19 +14,23 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.10**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.11**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
 [ALCOM](https://booth.pm/ja/items/6448396) is a cross-platform open-source alternative to VRChat Creator Companion, built on [vrc-get](https://github.com/vrc-get/vrc-get).
 
-### World Events for World projects
+### World Events is now included
 
-Avatar-only projects need only the main package. For World projects that use TextMeshPro input selection events, install the Worlds SDK first. The optional Editor module requires Worlds SDK 3.10.6 or later within the supported SDK range. We tested Worlds 3.10.6 and TextMeshPro 3.0.6.
+Starting with 2.0.11, install or update Avatar Recovery only. Unity loads the built-in Editor module for compatible World projects. It helps the Worlds SDK read TextMeshPro input selection events, including outside recovery. Avatar projects do not need the Worlds SDK.
 
-Download the World Events TGZ and its own signature from the [2.0.10 release](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.10). Follow the [verification steps](VERIFICATION.md#verify-world-events) before selecting **Window → Package Manager → + → Add package from tarball…**. Keep the TGZ where the project can access it. The module also applies when the SDK reads this event type outside recovery. Remove it before removing the Worlds SDK. Updating the main package does not update the TGZ.
+Open **Settings → World Events** to see the detected SDK versions and status. **Automatic** requires matching stable Base and Worlds releases from 3.10.6 up to, but excluding, 3.11.0, with Udon, the UDON scripting define and TextMeshPro available. Choose **Disabled** to turn off the built-in module for this project. Unity reloads scripts after you change this setting.
 
-Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.0), [2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6), [2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7). Use these links for archived versions.
+**Upgrading from the separate 2.0.10 module**
+
+If you installed the old module, it takes priority. Remove only **AvatarRecovery World Events** in **Window → Package Manager**, then choose **Automatic**. Remove the old module before uninstalling the Worlds SDK. See **AvatarRecovery → Manual → 2.1** in English or Japanese for the steps.
+
+Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.0), [2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6), [2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7) and [2.0.8](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.8). Use these links for archived versions.
 
 ### Unity Input System warning
 
@@ -61,7 +65,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.10 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.10.sha256.txt)
+- [2.0.11 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.11.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -76,7 +80,7 @@ In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. 
 
 ## Reproducible Tests
 
-The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.10 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
+The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.11 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
 
@@ -132,6 +136,17 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.11 - Built-in World Events and SDK detection
+
+- World Events is now included in the signed ZIP. No extra download is needed. The built-in module stays inactive for avatar-only projects and when the separate module is present.
+- Check SDK versions and switch between Automatic and Disabled under Settings → World Events. The setting applies only to the current project. Section 2.1 of the in-app manual explains setup and migration in English and Japanese.
+- Close Unity, refresh your repository in VCC or ALCOM and select 2.0.11. If the old module is installed, remove **AvatarRecovery World Events** in Unity Package Manager to switch to the built-in version.
+- The main package supports stable VRChat SDK Base versions from 3.10.5 up to, but excluding, 3.11.0. Built-in World Events requires matching Base and Worlds releases starting at 3.10.6 within that range.
+- All 64 EditMode cases passed on Unity 2022.3.22f1. Local VPM checks matched all 66 files on a fresh install and an upgrade from 2.0.10. We verified both manual languages, per-project switching and SDK detection in Unity.
+- In one World, both recovery passes finished with four unresolved mirror references and two clips requiring external assets. The report remained `Success=false`. Twelve Compute Shaders still need review. No in-client playback is claimed.
+
+[2.0.11 validation scope](Tests/Results/2.0.11-Validation/summary.json)
 
 ### Version 2.0.10 - Recovery reports and World input events
 

@@ -1016,6 +1016,10 @@ function Invoke-AuditOnce {
         & (Join-Path $RepoRoot 'Build/Verify-WorldEvents.ps1') -Version $Version -Flat -Directory $OutputRoot | Out-Null
     }
 
+    if ([version]$Version -ge [version]'2.0.11') {
+        & (Join-Path $RepoRoot 'Build/Verify-IntegratedWorldEvents.ps1') -ZipPath $zipPath -CertificatePath $certificatePath | Out-Null
+    }
+
     Test-BinaryLeak -Path $dllPath -ForbiddenSignerThumbprint $certificateThumbprint
 
     $signature = Test-DllAuthenticodeIdentity `

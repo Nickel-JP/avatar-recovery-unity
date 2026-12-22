@@ -1,6 +1,6 @@
 # Public package regression tests
 
-This suite exercises the distributed AvatarRecovery 2.0.10 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
+This suite exercises the distributed AvatarRecovery 2.0.11 Editor package. It creates synthetic inputs at runtime and does not require product source, private test helpers, or avatar files.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.10-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.11-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -26,8 +26,10 @@ Each run writes a new directory below `.work/PublicUnityTests/`. `results.xml`, 
 
 ## Coverage
 
-The 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
+One case checks that the built-in World Events module stays inactive in an Avatars project. The other 63 test cases cover render-queue labels and boundary values, shader reassignment, selection behavior, persistence of material properties and texture references after reimport, repeated assignment, unknown queues, missing shaders, CSV version-label preservation, older CSV columns, and empty input. Unknown queues are checked with four current queue settings under both supported policies. Material checks include 20 saved rendering properties for Blend, Cull, ZWrite, ZTest, Stencil, masks, and offsets. The checks call the packaged Editor behavior and inspect the resulting assets.
 
+
+The [2.0.11 validation summary](Results/2.0.11-Validation/summary.json) covers the 64-case Avatars test run, VPM package checks and separate GUI tests. The final package was checked with both SDKs at 3.10.6. A Base-only project at 3.10.5 and additional SDK version combinations were checked before the manual text was updated.
 
 The [local 2.0.10 run](Results/2.0.10-Validation/summary.json) passed 63 of 63 EditMode cases with SDK 3.10.5. The package manager checks used local folders. The optional TGZ was tested with Worlds SDK 3.10.6. A separate GUI test covered five avatars. Twenty inputs were checked with the bundled menu tool. Tests included disconnected assets, shared links, cycles and missing targets. The original authoring tools of the five avatars are unknown. Separately, SDK test builds from a known sample exercised the SDK alone, Modular Avatar 1.19.5, VRCFury 1.1545.0 and both with NDMF 1.15.3. The final package repeated the detailed tests for the two affected inputs.
 
@@ -57,7 +59,7 @@ The [local 1.2.27 snapshot](Results/1.2.27-20261026/summary.json) from 2026-10-2
 
 The [1.2.26 snapshot](Results/1.2.26-20261024/summary.json) retains its 63-test result. Two additional Texture2DArray checks passed separately against that signed package.
 
-The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.10; use the corresponding repository revision to repeat an older suite.
+The historical 1.2.21 result snapshot retains its original 35-test count and package identity. The current runner and test source are pinned to 2.0.11; use the corresponding repository revision to repeat an older suite.
 
 This is not the historical 517-test suite. It does not cover real-avatar recovery, large real-world-bundle completion, repeated-run memory use, original shader-file version extraction, GUI operation or appearance, SDK lower-bound decisions, or recovery from an operating-system file-write denial. Clicking Continue / Cancel on the large-file warning has not been tested in the final package's GUI. Historical local tests using private input remain separate evidence.
 
