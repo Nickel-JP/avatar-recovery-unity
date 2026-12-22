@@ -1,0 +1,89 @@
+{
+  "packageVersion": "2.0.11",
+  "packageSha256": "35843e0f1b2ce6b6d8f9b1ff1e75163cbe06c3c7460d371823f3d59cf8a349c6",
+  "assemblySha256": "744b2a34b5a2447d33fa847b958fd46d3de43065ef6dd791585c97660cddd227",
+  "integratedModuleSha256": "5afe273ce427c6267507eafc9c7e7f7c140dde1655c356892448bba3bbbcb1c4",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.5",
+  "executionEnvironment": "Windows, Unity Editor",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlSha256": "5a61d6a08405ca620ede8037c4a23be6f04f24c011cb65ebdc59df0ec222cbeb",
+  "testXmlPublished": false,
+  "packageSelfTests": 30,
+  "publicOnly": {
+    "skipped": 7,
+    "passed": 23
+  },
+  "publicRepositoryTests": 24,
+  "localVpm": [
+    {
+      "mode": "new",
+      "previous": "",
+      "current": "2.0.11",
+      "files": 66,
+      "differences": 0
+    },
+    {
+      "mode": "upgrade",
+      "previous": "2.0.10",
+      "current": "2.0.11",
+      "files": 66,
+      "differences": 0
+    }
+  ],
+  "worldEvents": {
+    "preManualChecks": "The preceding candidate also covered Base alone, Worlds 3.10.5 and 3.10.7 and removal of the old separate package.",
+    "guiToggle": [
+      "Automatic",
+      "Disabled",
+      "Automatic"
+    ],
+    "manualLanguages": [
+      "ja",
+      "en"
+    ],
+    "listenerCalled": true,
+    "legacyPackagePresent": false,
+    "reopenedInputFields": 3,
+    "active": true,
+    "pairedSdkVersions": "3.10.6",
+    "verifiedInputFields": 3,
+    "worldsSdk": "3.10.6",
+    "roundTrip": true
+  },
+  "world": {
+    "standard": {
+      "Success": false,
+      "RecoveryOutcome": "ExternalDependenciesMissing",
+      "MissingScriptCount": 0,
+      "MissingReferenceCount": 4,
+      "ExternalShaderReferences": 4,
+      "ExternalAnimationClips": 2,
+      "LostReferenceSlots": 0,
+      "ComputeReviewCount": 12,
+      "SourceDataIntegrityVerified": true,
+      "SourceMediaIntegrityVerified": true,
+      "SourceReferenceInventoryVerified": true
+    },
+    "supplemental": {
+      "Success": false,
+      "RecoveryOutcome": "ExternalDependenciesMissing",
+      "MissingScriptCount": 0,
+      "MissingReferenceCount": 4,
+      "ExternalShaderReferences": 4,
+      "ExternalAnimationClips": 2,
+      "LostReferenceSlots": 0,
+      "ComputeReviewCount": 12,
+      "SourceDataIntegrityVerified": true,
+      "SourceMediaIntegrityVerified": true,
+      "SourceReferenceInventoryVerified": true
+    },
+    "consoleErrorsAtCompletion": 0
+  },
+  "inClientPlaybackVerified": false
+}

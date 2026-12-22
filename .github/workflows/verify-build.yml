@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: 2.0.10
+  VERSION: 2.0.11
 
 jobs:
   verify:
@@ -50,6 +50,7 @@ jobs:
             ".\Build\StringLiteralContract.psm1",
             ".\Build\Test-StringLiteralContract.ps1",
             ".\Build\Tests\Test-StringLiteralContract.Tests.ps1",
+            ".\Build\Verify-IntegratedWorldEvents.ps1",
             ".\Build\Test-UpdateManifest.ps1",
             ".\Build\UpdateNotificationManifest.psm1",
             ".\Build\Invoke-PublicUnityTests.ps1",
@@ -80,9 +81,9 @@ jobs:
         shell: pwsh
         run: pwsh -NoProfile -File .\Build\Test-UpdateManifest.ps1
 
-      - name: Verify signed World Events tarball
+      - name: Verify integrated World Events
         shell: pwsh
-        run: ./Build/Verify-WorldEvents.ps1 -Version $env:VERSION
+        run: ./Build/Verify-IntegratedWorldEvents.ps1 -ZipPath "./packages/com.nickel-jp.avatar-recovery-$env:VERSION.zip" -CertificatePath "./certificates/avatar-recovery-self-signed-code-signing.cer"
 
       - name: Protection self tests
         shell: pwsh

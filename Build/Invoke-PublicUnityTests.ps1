@@ -1,6 +1,6 @@
 #requires -Version 7.2
 param(
-    [string]$ProjectPath = 'G:\UnityTest\AvatarRecovery-2.0.10-PublicValidation',
+    [string]$ProjectPath = 'G:\UnityTest\AvatarRecovery-2.0.11-PublicValidation',
     [string]$UnityPath = 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe',
     [string]$ResultsPath = '',
     [switch]$PrepareOnly
@@ -9,10 +9,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $unityVersion = '2022.3.22f1'
-$packageVersion = '2.0.10'
+$packageVersion = '2.0.11'
 $packageId = 'com.nickel-jp.avatar-recovery'
-$packageSha256 = '9b6b09f808825de0389e42068c954a5679b20ccb08520f2ca7e3122b3d2f9e92'
-$assemblySha256 = '3f5000be5d2db5e9d72fc40bc6ec580efa6423aadd18bfedd30907ae15008e97'
+$packageSha256 = '35843e0f1b2ce6b6d8f9b1ff1e75163cbe06c3c7460d371823f3d59cf8a349c6'
+$assemblySha256 = '744b2a34b5a2447d33fa847b958fd46d3de43065ef6dd791585c97660cddd227'
 $allowedRoot = [IO.Path]::GetFullPath('G:\UnityTest')
 $projectRoot = [IO.Path]::GetFullPath($ProjectPath).TrimEnd('\')
 $runId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
@@ -222,7 +222,7 @@ $summary = [ordered]@{
 }
 Write-JsonFile -Path (Join-Path $resultRoot 'summary.json') -Value $summary
 Write-Output ($summary | ConvertTo-Json -Depth 5)
-if ($exitCode -ne 0 -or $summary.result -ne 'Passed' -or $summary.total -le 0 -or
+if ($exitCode -ne 0 -or $summary.result -ne 'Passed' -or $summary.total -ne 64 -or
     $summary.failed -ne 0 -or $summary.skipped -ne 0 -or $summary.passed -ne $summary.total) {
     throw 'Public Unity tests did not all pass. Inspect results.xml and unity.log.'
 }

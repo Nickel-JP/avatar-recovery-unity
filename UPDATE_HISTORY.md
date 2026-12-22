@@ -1,5 +1,16 @@
 # AvatarRecovery Update History
 
+## Version 2.0.11 - Built-in World Events and SDK detection
+
+- World Events is now included in the signed ZIP. No extra download is needed. The built-in module stays inactive for avatar-only projects and when the separate module is present.
+- Check SDK versions and switch between Automatic and Disabled under Settings → World Events. The setting applies only to the current project. Section 2.1 of the in-app manual explains setup and migration in English and Japanese.
+- Close Unity, refresh your repository in VCC or ALCOM and select 2.0.11. If the old module is installed, remove **AvatarRecovery World Events** in Unity Package Manager to switch to the built-in version.
+- The main package supports stable VRChat SDK Base versions from 3.10.5 up to, but excluding, 3.11.0. Built-in World Events requires matching Base and Worlds releases starting at 3.10.6 within that range.
+- All 64 EditMode cases passed on Unity 2022.3.22f1. Local VPM checks matched all 66 files on a fresh install and an upgrade from 2.0.10. We verified both manual languages, per-project switching and SDK detection in Unity.
+- In one World, both recovery passes finished with four unresolved mirror references and two clips requiring external assets. The report remained `Success=false`. Twelve Compute Shaders still need review. No in-client playback is claimed.
+
+[2.0.11 validation scope](Tests/Results/2.0.11-Validation/summary.json)
+
 ## Version 2.0.10 - Recovery reports and World input events
 
 - Prevented an incorrect warning when the input already contains Expression Menus outside the avatar's Root Menu. These menus remain separate. The tool does not insert new links. Missing submenu targets and mismatched references still require review.
