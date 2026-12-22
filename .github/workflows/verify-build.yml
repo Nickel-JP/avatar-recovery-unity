@@ -14,6 +14,8 @@ on:
       - BuildVpmRepository.ps1
       - Invoke-ProtectionSelfTests.ps1
       - Invoke-PublishedReleaseAudit.ps1
+      - UPDATE_HISTORY.md
+      - VERIFICATION.md
       - README.md
       - Tests/**
       - index.json
@@ -28,7 +30,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: 2.0.9
+  VERSION: 2.0.10
 
 jobs:
   verify:
@@ -77,6 +79,10 @@ jobs:
       - name: Verify signed update manifest and rejection cases
         shell: pwsh
         run: pwsh -NoProfile -File .\Build\Test-UpdateManifest.ps1
+
+      - name: Verify signed World Events tarball
+        shell: pwsh
+        run: ./Build/Verify-WorldEvents.ps1 -Version $env:VERSION
 
       - name: Protection self tests
         shell: pwsh

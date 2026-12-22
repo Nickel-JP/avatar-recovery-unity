@@ -10,3 +10,5 @@ certificates/*.pub text eol=lf
 certificates/*allowed-signers text eol=lf
 reports/*.json text eol=lf
 reports/*.sig text eol=lf
+packages/*.tgz binary
+packages/*.tgz.sig text eol=lf

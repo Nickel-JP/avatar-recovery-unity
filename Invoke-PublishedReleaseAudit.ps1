@@ -1007,6 +1007,15 @@ function Invoke-AuditOnce {
         throw "Checksum manifest does not include DLL hash."
     }
 
+    # 配信された別添と署名を、本体と共通のチェックサムで照合する。
+    if ($Version -eq '2.0.10') {
+        $moduleFile = "$PackageId.world-events-$Version.tgz"
+        foreach ($name in @($moduleFile, "$moduleFile.sig")) {
+            Save-Url -Url "$normalizedBaseUrl/packages/$name" -Path (Join-Path $OutputRoot $name)
+        }
+        & (Join-Path $RepoRoot 'Build/Verify-WorldEvents.ps1') -Version $Version -Flat -Directory $OutputRoot | Out-Null
+    }
+
     Test-BinaryLeak -Path $dllPath -ForbiddenSignerThumbprint $certificateThumbprint
 
     $signature = Test-DllAuthenticodeIdentity `

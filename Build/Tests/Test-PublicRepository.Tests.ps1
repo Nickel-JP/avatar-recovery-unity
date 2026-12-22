@@ -231,7 +231,7 @@ try {
             $packagesPath = Join-Path $root 'packages'
             $existingBytes = (Get-ChildItem -LiteralPath $packagesPath -Filter '*.zip' -File | Measure-Object -Property Length -Sum).Sum
             $stream = [IO.File]::OpenWrite((Join-Path $packagesPath 'size-fixture.zip'))
-            try { $stream.SetLength(1073741824L + $bytesOverLimit - $existingBytes) }
+            try { $stream.SetLength(1610612736L + $bytesOverLimit - $existingBytes) }
             finally { $stream.Dispose() }
         }
     }

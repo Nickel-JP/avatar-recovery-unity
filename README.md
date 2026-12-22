@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.9](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.9)** · [Update history](#update-history)
+**[Stable release 2.0.10](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.10)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,11 +14,19 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.9**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.10**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
 [ALCOM](https://booth.pm/ja/items/6448396) is a cross-platform open-source alternative to VRChat Creator Companion, built on [vrc-get](https://github.com/vrc-get/vrc-get).
+
+### World Events for World projects
+
+Avatar-only projects need only the main package. For World projects that use TextMeshPro input selection events, install the Worlds SDK first. The optional Editor module requires Worlds SDK 3.10.6 or later within the supported SDK range. We tested Worlds 3.10.6 and TextMeshPro 3.0.6.
+
+Download the World Events TGZ and its own signature from the [2.0.10 release](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.10). Follow the [verification steps](VERIFICATION.md#verify-world-events) before selecting **Window → Package Manager → + → Add package from tarball…**. Keep the TGZ where the project can access it. The module also applies when the SDK reads this event type outside recovery. Remove it before removing the Worlds SDK. Updating the main package does not update the TGZ.
+
+Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.0), [2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6), [2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7). Use these links for archived versions.
 
 ### Unity Input System warning
 
@@ -53,7 +61,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
-- [2.0.9 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.9.sha256.txt)
+- [2.0.10 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.10.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -68,7 +76,7 @@ In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. 
 
 ## Reproducible Tests
 
-The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.6 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
+The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.10 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
 
@@ -124,6 +132,25 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.10 - Recovery reports and World input events
+
+- Prevented an incorrect warning when the input already contains Expression Menus outside the avatar's Root Menu. These menus remain separate. The tool does not insert new links. Missing submenu targets and mismatched references still require review.
+- The check covers controls and links retained after a build, including merged menus, shared submenus and multiple pages. It cannot reconstruct the original setup of a build tool if that information is absent from the bundle.
+- Recovery reports distinguish missing external dependencies from references lost while saving. If old output lacks the original reference records, run standard recovery again from the original data.
+- Compute Shader candidates remain unchanged when only their names or kernel dimensions match. Review them before use.
+- The separately signed World Events module resolves the input event errors observed with Worlds SDK 3.10.6. Avatar projects do not require it.
+- On Windows, use Unity 2022.3.22f1 and VRChat SDK Base 3.10.5 or later, below 3.11.0. Close Unity, refresh the repository in VCC or ALCOM and select 2.0.10.
+- Fixed an incomplete texture check for a Unity built-in material. The detailed pass now checks the original and output references when the material report identifies the shader but lacks the output IDs.
+- If Unity reports different bone bounds after loading a Mesh, detailed validation also compares the saved minimum and maximum coordinates with the source. Edited assets remain protected.
+- All 63 EditMode tests passed. Local VPM installation and upgrade from 2.0.9 retained 34 existing preferences and left 6 unset. VCC and ALCOM were tested with the earlier menu build.
+- Across five avatar recoveries, detailed validation cleared 8,017 pending checks and 7 partial controller checks. All 518 native texture checks passed. Two meshes were preserved as possibly edited and two stopped at identity checks. Independent comparisons confirmed the tested geometry and skinning data on all four.
+- SDK-only, Modular Avatar, VRCFury and combined samples retained the expected menu links and parameters. The recovered combined sample passed SDK Build & Test after the original SDK shaders were assigned to the test clone. In-client interaction was not verified.
+- In Gesture Manager 3.9.9, we checked 741 reachable controls across five recovered avatars. All 570 buttons and toggles with assigned parameters produced the expected immediate values. One toggle returned to its previous value within three frames. Its settings matched the input, but the cause remains unconfirmed.
+- In a World tested with World Events, four mirror references remained unresolved after both recovery passes. Two video clips had curves but no matching player in the scene. Check these assignments in Unity before use. The report still showed `Success=false`.
+- An independent comparison matched all 12 Compute Shaders in that World to local builds, including the programs for 49 kernels. The recovery report still asks for review. GPU output and in-client playback were not tested.
+
+[2.0.10 validation scope](Tests/Results/2.0.10-Validation/summary.json)
 
 ### Version 2.0.9 - Smoother recovery and reference checks
 

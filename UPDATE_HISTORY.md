@@ -1,5 +1,26 @@
 # AvatarRecovery Update History
 
+## Version 2.0.10 - Recovery reports and World input events
+
+- Prevented an incorrect warning when the input already contains Expression Menus outside the avatar's Root Menu. These menus remain separate. The tool does not insert new links. Missing submenu targets and mismatched references still require review.
+- The check covers controls and links retained after a build, including merged menus, shared submenus and multiple pages. It cannot reconstruct the original setup of a build tool if that information is absent from the bundle.
+- Recovery reports distinguish missing external dependencies from references lost while saving. If old output lacks the original reference records, run standard recovery again from the original data.
+- Compute Shader candidates remain unchanged when only their names or kernel dimensions match. Review them before use.
+- The separately signed World Events module resolves the input event errors observed with Worlds SDK 3.10.6. Avatar projects do not require it.
+- On Windows, use Unity 2022.3.22f1 and VRChat SDK Base 3.10.5 or later, below 3.11.0. Close Unity, refresh the repository in VCC or ALCOM and select 2.0.10.
+- Fixed an incomplete texture check for a Unity built-in material. The detailed pass now checks the original and output references when the material report identifies the shader but lacks the output IDs.
+- If Unity reports different bone bounds after loading a Mesh, detailed validation also compares the saved minimum and maximum coordinates with the source. Edited assets remain protected.
+- All 63 EditMode tests passed. Local VPM installation and upgrade from 2.0.9 retained 34 existing preferences and left 6 unset. VCC and ALCOM were tested with the earlier menu build.
+- Across five avatar recoveries, detailed validation cleared 8,017 pending checks and 7 partial controller checks. All 518 native texture checks passed. Two meshes were preserved as possibly edited and two stopped at identity checks. Independent comparisons confirmed the tested geometry and skinning data on all four.
+- SDK-only, Modular Avatar, VRCFury and combined samples retained the expected menu links and parameters. The recovered combined sample passed SDK Build & Test after the original SDK shaders were assigned to the test clone. In-client interaction was not verified.
+- In Gesture Manager 3.9.9, we checked 741 reachable controls across five recovered avatars. All 570 buttons and toggles with assigned parameters produced the expected immediate values. One toggle returned to its previous value within three frames. Its settings matched the input, but the cause remains unconfirmed.
+- In a World tested with World Events, four mirror references remained unresolved after both recovery passes. Two video clips had curves but no matching player in the scene. Check these assignments in Unity before use. The report still showed `Success=false`.
+- An independent comparison matched all 12 Compute Shaders in that World to local builds, including the programs for 49 kernels. The recovery report still asks for review. GPU output and in-client playback were not tested.
+
+[2.0.10 validation scope](Tests/Results/2.0.10-Validation/summary.json)
+
+Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.0), [2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6), [2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7). Use these links for archived versions.
+
 ## Version 2.0.9 - Smoother recovery and reference checks
 
 - Keeps the Editor responsive during more of additional recovery by splitting asset lookups, file checks and large texture comparisons across updates. Recovery time depends on the project.

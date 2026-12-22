@@ -1,4 +1,4 @@
-﻿param(
+param(
     [string]$Version = "1.2.9",
     [string]$PreviousVersion = "1.2.8",
     [string]$LiteralContractBaselinePath = "",
@@ -1038,6 +1038,12 @@ function Write-PublicDetachedSignatures {
         return
     }
 
+    if ($Version -eq '2.0.10') {
+        $moduleRelativePath = "packages/$PackageId.world-events-$Version.tgz"
+        $modulePath = Join-Path $RepoRoot $moduleRelativePath
+        Write-DetachedSignatureFile -TargetPath $modulePath -SignaturePath "$modulePath.sig" -TargetRelativePath $moduleRelativePath -Context $Context
+    }
+
     Write-DetachedSignatureFile `
         -TargetPath $ZipPath `
         -SignaturePath "$ZipPath.sig" `
@@ -1109,6 +1115,13 @@ function Write-PublicChecksumManifest {
         [void]$lines.Add("$sidecarHash  packages/$PackageId-$Version.zip!/Editor/$RuntimeIntegritySidecarFileName")
     }
 
+    # 別添も本体の署名付きチェックサムに含める。
+    if ($Version -eq '2.0.10') {
+        $moduleRelativePath = "packages/$PackageId.world-events-$Version.tgz"
+        $modulePath = Join-Path $RepoRoot $moduleRelativePath
+        $moduleHash = (Get-FileHash -LiteralPath $modulePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        [void]$lines.Add("$moduleHash  $moduleRelativePath")
+    }
     Write-TextUtf8NoBom -Path $manifestPath -Value (($lines -join "`n") + "`n")
     Write-Host "Created public checksum manifest: $manifestPath"
 }
