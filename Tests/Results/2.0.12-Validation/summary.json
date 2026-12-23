@@ -1,0 +1,127 @@
+{
+  "packageVersion": "2.0.12",
+  "packageSha256": "43d0c748c80dfcdd05d74dd8b0519fe6160a7a71f222037361d18fb511390518",
+  "assemblySha256": "b0dad8082a0076cf179a9befeeff91e68070bb8f0a530c7920d3b4cadfe27bf0",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlSha256": "59b03bfcba5cfe5ffd2240f43bcf5acf1e037f88c671140004ecd898fb4538da",
+  "integratedModuleSha256": "29906004bbc686007e16ba873e0ad081984968cbfac5e3bd5dc627e5b2e6953a",
+  "executionEnvironment": "Windows, Unity Editor",
+  "testXmlPublished": false,
+  "packageSelfTests": 30,
+  "publicOnly": {
+    "skipped": 7,
+    "passed": 23
+  },
+  "publicRepositoryTests": 24,
+  "localVpm": [
+    {
+      "client": "vcc",
+      "mode": "fresh",
+      "from": null,
+      "to": "2.0.12",
+      "sdk": "3.10.6",
+      "matchedFiles": 66
+    },
+    {
+      "client": "vcc",
+      "mode": "update",
+      "from": "2.0.11",
+      "to": "2.0.12",
+      "sdk": "3.10.6",
+      "matchedFiles": 66
+    },
+    {
+      "client": "alcom",
+      "mode": "fresh",
+      "from": null,
+      "to": "2.0.12",
+      "sdk": "3.10.6",
+      "matchedFiles": 66
+    },
+    {
+      "client": "alcom",
+      "mode": "update",
+      "from": "2.0.11",
+      "to": "2.0.12",
+      "sdk": "3.10.6",
+      "matchedFiles": 66
+    }
+  ],
+  "sharedTextures": {
+    "beforeNative": 36,
+    "pendingEditPreserved": true,
+    "afterNative": 47,
+    "afterDetailed": 47
+  },
+  "samples": [
+    {
+      "family": "Avatar",
+      "recoveryOutcome": "Verified",
+      "sourceIntegrity": true,
+      "mediaIntegrity": true,
+      "referenceInventory": true,
+      "lostReferenceSlots": 0,
+      "missingScripts": 0,
+      "missingReferences": 0,
+      "incompleteClips": 0,
+      "curveNotifications": 0,
+      "exactTextures": 47,
+      "reloadConfirmed": true,
+      "renderingError": false
+    },
+    {
+      "family": "Avatar",
+      "recoveryOutcome": "Verified",
+      "sourceIntegrity": true,
+      "mediaIntegrity": true,
+      "referenceInventory": true,
+      "lostReferenceSlots": 0,
+      "missingScripts": 0,
+      "missingReferences": 0,
+      "incompleteClips": 0,
+      "curveNotifications": 0,
+      "exactTextures": 28,
+      "reloadConfirmed": true,
+      "renderingError": false
+    },
+    {
+      "family": "World",
+      "recoveryOutcome": "NeedsReview",
+      "sourceIntegrity": true,
+      "mediaIntegrity": true,
+      "referenceInventory": true,
+      "lostReferenceSlots": 0,
+      "missingScripts": 0,
+      "missingReferences": 4,
+      "incompleteClips": 2,
+      "curveNotifications": 2,
+      "exactTextures": 220,
+      "reloadConfirmed": true,
+      "renderingError": false
+    },
+    {
+      "family": "World",
+      "recoveryOutcome": "Verified",
+      "sourceIntegrity": true,
+      "mediaIntegrity": true,
+      "referenceInventory": true,
+      "lostReferenceSlots": 0,
+      "missingScripts": 0,
+      "missingReferences": 0,
+      "incompleteClips": 0,
+      "curveNotifications": 0,
+      "exactTextures": 19,
+      "reloadConfirmed": true,
+      "renderingError": true
+    }
+  ],
+  "missingExternalDependenciesInScope": false,
+  "inClientPlaybackVerified": false
+}
