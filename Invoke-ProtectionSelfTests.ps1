@@ -1439,7 +1439,7 @@ function Test-BinaryLeakDenyRules {
 function Assert-PublicApiMatchesAllowlist {
     param([Parameter(Mandatory = $true)][string[]]$CurrentPublicTypes)
 
-    if ($Version -in '2.0.8','2.0.9','2.0.10','2.0.11') {
+    if ($Version -in '2.0.8','2.0.9','2.0.10','2.0.11','2.0.12') {
         # 非公開の型一覧を配布せず、確認済みの一覧と同じかを照合する。
         $names = [string[]]($CurrentPublicTypes | Sort-Object -Unique)
         $bytes = [Text.Encoding]::UTF8.GetBytes(($names -join "`n"))

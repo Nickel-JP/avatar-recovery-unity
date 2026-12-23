@@ -1,5 +1,16 @@
 # AvatarRecovery Update History
 
+## Version 2.0.12 - Windows temporary paths and shared textures
+
+- Fixed [#59](https://github.com/Nickel-JP/avatar-recovery-unity/issues/59). Windows recovery now recognizes the same temporary folder under its 8.3 short name and long name. You can keep your existing TEMP and TMP settings.
+- Detailed verification now lets Unity process input while reading large font data. On one World sample, the longest interval between Editor updates during additional recovery fell from 16.92 to 3.37 seconds. Results vary by project and system.
+- Shared textures are saved once. Recovery now waits for Unity to finish importing them before checking each reference. In a test avatar, all 47 source textures passed detailed verification. Edits made during recovery were preserved in a separate test.
+- Existing animation repair stays enabled. A remaining floating-point difference above 0.00005 alone no longer stops recovery. Open the file named in the completion notice, normally `AnimationCurveDifferences.txt`, in the recovery folder. Each entry identifies the clip, largest observed absolute difference, time, component, path and fileID. If you edited a previous report, check for a numbered file.
+- A missing reference or event, a change to an integer value, an invalid number, a cancellation or a failed save still requires attention. Check the recovery report for missing external dependencies before retrying.
+- If a new World project is still initializing the Worlds SDK, wait for Unity to finish compiling and reloading scripts, then retry. Avatar projects do not need the Worlds SDK.
+- Tested fresh local installs and upgrades from 2.0.11 with VCC and ALCOM on Unity 2022.3.22f1 and VRChat SDK 3.10.6. Both retained the installed SDK and companion package versions. The supported SDK range is unchanged.
+- All 64 EditMode tests passed. Both avatar samples passed recovery and reload checks. Worlds can still require external types, references or shaders. On one sample the original AudioLink shader was unavailable and Unity reported a rendering error. The tests did not verify rendering with missing dependencies. Check the recovery report and review the scene in Unity.
+
 ## Version 2.0.11 - Built-in World Events and SDK detection
 
 - World Events is now included in the signed ZIP. No extra download is needed. The built-in module stays inactive for avatar-only projects and when the separate module is present.

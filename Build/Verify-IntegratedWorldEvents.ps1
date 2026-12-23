@@ -33,9 +33,9 @@ try {
     [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry("Editor/$name"),$temporary,$false)
     $created = $true
     # 自己署名証明書が未登録の環境でも、検証済みのバイナリとの一致を必ず確認する。
-    if ($package.version -cne '2.0.11' -or
-        (Get-FileHash -Algorithm SHA256 -LiteralPath $temporary).Hash -ine '5afe273ce427c6267507eafc9c7e7f7c140dde1655c356892448bba3bbbcb1c4') {
-        throw 'The module differs from the verified 2.0.11 release.'
+    if ($package.version -cne '2.0.12' -or
+        (Get-FileHash -Algorithm SHA256 -LiteralPath $temporary).Hash -ine '29906004bbc686007e16ba873e0ad081984968cbfac5e3bd5dc627e5b2e6953a') {
+        throw 'The module differs from the verified 2.0.12 release.'
     }
     $sig = Get-AuthenticodeSignature -LiteralPath $temporary
     $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new((Resolve-Path -LiteralPath $CertificatePath).Path)

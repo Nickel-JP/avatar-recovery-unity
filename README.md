@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles into Avatar and World projects on Windows.
 
-**[Stable release 2.0.11](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.11)** · [Update history](#update-history)
+**[Stable release 2.0.12](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.12)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.11**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.12**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -65,6 +65,7 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
+- [2.0.12 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.12.sha256.txt)
 - [2.0.11 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.11.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
@@ -80,7 +81,7 @@ In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. 
 
 ## Reproducible Tests
 
-The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.11 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
+The public regression suite in [Tests](Tests/README.md) targets the signed 2.0.12 package in Unity 2022.3.22f1. It creates its own materials, textures, shaders, and CSV reports; no private avatar files or product source are required. The runner checks the package hash and exports NUnit XML with the exact package identity.
 
 The standard CI checks repository version consistency, signed update metadata, package integrity, and the absence of withdrawn downloads. Unity tests use the separate **Public Unity regression tests** workflow and require a licensed Windows runner. A successful standard CI run alone does not mean the Unity suite ran.
 
@@ -136,6 +137,19 @@ Code distributed to a client cannot guarantee confidentiality or immutability. K
 Avatar projects should install `VRChat SDK - Avatars`; world projects should install `VRChat SDK - Worlds`. Keep VRChat SDK packages on the same version line.
 
 ## Update History
+
+### Version 2.0.12 - Windows temporary paths and shared textures
+
+- Fixed [#59](https://github.com/Nickel-JP/avatar-recovery-unity/issues/59). Windows recovery now recognizes the same temporary folder under its 8.3 short name and long name. You can keep your existing TEMP and TMP settings.
+- Detailed verification now lets Unity process input while reading large font data. On one World sample, the longest interval between Editor updates during additional recovery fell from 16.92 to 3.37 seconds. Results vary by project and system.
+- Shared textures are saved once. Recovery now waits for Unity to finish importing them before checking each reference. In a test avatar, all 47 source textures passed detailed verification. Edits made during recovery were preserved in a separate test.
+- Existing animation repair stays enabled. A remaining floating-point difference above 0.00005 alone no longer stops recovery. Open the file named in the completion notice, normally `AnimationCurveDifferences.txt`, in the recovery folder. Each entry identifies the clip, largest observed absolute difference, time, component, path and fileID. If you edited a previous report, check for a numbered file.
+- A missing reference or event, a change to an integer value, an invalid number, a cancellation or a failed save still requires attention. Check the recovery report for missing external dependencies before retrying.
+- If a new World project is still initializing the Worlds SDK, wait for Unity to finish compiling and reloading scripts, then retry. Avatar projects do not need the Worlds SDK.
+- Tested fresh local installs and upgrades from 2.0.11 with VCC and ALCOM on Unity 2022.3.22f1 and VRChat SDK 3.10.6. Both retained the installed SDK and companion package versions. The supported SDK range is unchanged.
+- All 64 EditMode tests passed. Both avatar samples passed recovery and reload checks. Worlds can still require external types, references or shaders. On one sample the original AudioLink shader was unavailable and Unity reported a rendering error. The tests did not verify rendering with missing dependencies. Check the recovery report and review the scene in Unity.
+
+[2.0.12 validation scope](Tests/Results/2.0.12-Validation/summary.json)
 
 ### Version 2.0.11 - Built-in World Events and SDK detection
 
