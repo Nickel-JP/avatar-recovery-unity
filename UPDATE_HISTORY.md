@@ -1,5 +1,16 @@
 # AvatarRecovery Update History
 
+## Version 2.0.13 - FBX export for Blender and clearer recovery results
+
+- Export selected objects or individual parts to a binary FBX directly from AvatarRecovery. Choose a destination in Settings and adjust export options in FBX Export. No additional Unity package is required.
+- Keep bones, weights and blend shapes for editing, or bake the current pose. Embed textures, save them beside the FBX, or omit them. Choose which LOD and hidden meshes to include.
+- Check the completion dialog or Recovery History for saved assets and any steps that remain. Open `復元内容.txt` in the output folder for a summary and the `txt` subfolder for details.
+- Additional recovery is offered automatically only when a supported asset needs it and the required files are available. Manual recovery remains available from Recovery History.
+- Unity built-in materials no longer appear as missing files. Exporting a Unity package preserves existing files with the same name. Missing package files are identified after an incomplete update.
+- The supported SDK range is unchanged. Restored assets can still require original scripts and shaders. Check dependencies before use.
+- We tested a fresh installation and an upgrade from 2.0.12 in ALCOM with VRChat SDK 3.10.6. All 66 files matched the signed package in both cases. The other nine packages kept their versions and dependencies.
+- All 64 public EditMode tests passed on Unity 2022.3.22f1, along with 30 package self-tests and 24 repository tests. We exported one selected child from a two-mesh model and verified that only that mesh opened for editing in Blender 4.2.1. We did not test playback or rendering in VRChat.
+
 ## Version 2.0.12 - Windows temporary paths and shared textures
 
 - Fixed [#59](https://github.com/Nickel-JP/avatar-recovery-unity/issues/59). Windows recovery now recognizes the same temporary folder under its 8.3 short name and long name. You can keep your existing TEMP and TMP settings.

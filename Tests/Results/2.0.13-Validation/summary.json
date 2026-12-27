@@ -1,0 +1,51 @@
+{
+  "packageVersion": "2.0.13",
+  "packageSha256": "e66b8408cbf049e399b5c1adc3f8be40950572a1620c4e8d26ac90a7ae72f988",
+  "assemblySha256": "a47c5fc21f5ca0cbde3f00dde4199857d9c6a9106902fea24d14630aae47d64c",
+  "integratedModuleSha256": "7539bd4b33cb2c937e80d2f16ed3b94a5a09e4f30a1ccd6f9b6ccb7635b58a8b",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "Windows, Unity Editor batch mode",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlPublished": false,
+  "testXmlSha256": "332465326a4262cdf5d79be65abdd86431c47329b39a801769163cef51175194",
+  "testXmlScope": "64 public EditMode cases",
+  "packageSelfTests": 30,
+  "publicRepositoryTests": 24,
+  "localVpm": [
+    {
+      "from": "2.0.12",
+      "sdk": "3.10.6",
+      "client": "ALCOM",
+      "mode": "update",
+      "matchedFiles": 66,
+      "to": "2.0.13",
+      "otherLockedPackagesUnchanged": 9
+    },
+    {
+      "from": null,
+      "sdk": "3.10.6",
+      "client": "ALCOM",
+      "mode": "fresh",
+      "matchedFiles": 66,
+      "to": "2.0.13",
+      "otherLockedPackagesUnchanged": 9
+    }
+  ],
+  "fbxExport": {
+    "selection": "One of two child meshes",
+    "importedMeshes": 1,
+    "vertices": 4,
+    "blender": "4.2.1 LTS",
+    "editable": true,
+    "faces": 2,
+    "method": "Unity Editor GUI"
+  },
+  "inClientPlaybackVerified": false,
+  "scope": "The signed package was checked for installation, upgrades, Editor regression tests and selective FBX export. The full recovery matrix was not repeated."
+}
