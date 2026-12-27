@@ -1,11 +1,11 @@
 {
   "format": "AvatarRecovery detached signature v1",
   "algorithm": "RSA-SHA256-PKCS1",
-  "signedAtUtc": "2026-12-23T06:11:56.3911970Z",
+  "signedAtUtc": "2026-12-27T13:38:45.1892221Z",
   "target": "index.json",
-  "targetSha256": "74cd03a7fc173babaa005a11816148cf8649daeb327f0893e03d8fb696cf633b",
+  "targetSha256": "2c10332b0b281320a01658765148cf0e480ee0726ce47ad31935d5629bb3e3dc",
   "signerCertificate": "certificates/avatar-recovery-self-signed-code-signing.cer",
   "signerCertificatePem": "certificates/avatar-recovery-self-signed-code-signing.cer.pem",
   "signerThumbprint": "960260D2C8E24599FD3BC639F393733DE07997E2",
-  "signatureBase64": "gO4GJ3EkHwiMnB9zWL2Eapxlnq6oQE2GlR0Gtm/R5H0vmXHW8bE2Sbox76TtJZd5vPiwoRY/t0wg3MsKBkDxXBWK1FoWHsUzA7ugQAAx5pegOcl31r44aciEe8OWr4Kc3qAm+9rhCh3NQ4KbZm5cXrLSoXV4vB4x1/2mbfIagbUBx3ynE3gymag1r6qwSRitaK2HANahB16PBbSTZLomfFYBdgEBkL65qwZYBSlmRMqhSJQP2Np9S0rpMoZTu+clGPDNoFVtkQTQMgAh1r5ClyWk2KSRGImb4yeOarCbCl+kw8tw12LChKGcGz/jaTirn4F8xgHREwmTg7LI4fkrd0kWvrOatlnoTkz3fSD2OFmMp8a/5WKsYuTiRX8Mk2J7mWmazAJiJMi2QFhgzu/jD/+eZ+ofgswYr4sn1RBcpb+GOxk2sgsC0a1IeXUyQzVz34QrGuzGXtwvnrbjNtKETSTFMGP0MZL4ttzu3n+1mSD63bUXiU2JJEuMkJZenC2Z"
+  "signatureBase64": "Ezbdbki5FO1NodBfSNpW19PwFQ//LtnKZiE4SzLfABRCAVDLWtlSDiAN5SgSZ92PNlHAwWuVpfqRMAVpcE1GnG6ouHtXv6cc9Eq1cdY+UP+sWrctfaFQE0cqRQKeM+aQqw5WdA0C3R4nH4/j4rhjhJ5DfO6rlTHvfD3d0Zn7e85W/QkVqVxQmApA9EmHHNI3Lma7A7tYDdJl99nJOD0nV6w0UDIFK69luLMRe8nR9VIUtvDevpdmRG35IU8u7529dM3eO6V8dK8ukqImSx2EI/+Gd+pahxvzKRPyvPnkSyRHYXJ50YUEof52p39ThZT1lbrS2lDXxp5Iych5KxoaePHALRjeylNOOouidNe7x6cZ3UrtavPCks4ICkd1YPCXL2pY3Jbse8eexoIn3S1I2Fa0M7GgnRCpY6F9t9s40l585N62i60fjynHC2e4aDRWYK99zj6Wbl7CZHvI4Q9QLnP1O+g1KiASJgh57hE30CRcmI25Td6h1XpZaQUEOzIm"
 }
