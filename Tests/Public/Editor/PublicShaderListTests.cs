@@ -16,8 +16,8 @@ namespace AvatarRecovery.PublicTests
     public sealed class PublicShaderListTests
     {
         private const string PackageId = "com.nickel-jp.avatar-recovery";
-        private const string ExpectedVersion = "2.0.13";
-        private const string ExpectedDllSha256 = "a47c5fc21f5ca0cbde3f00dde4199857d9c6a9106902fea24d14630aae47d64c";
+        private const string ExpectedVersion = "2.0.14";
+        private const string ExpectedDllSha256 = "bcc9ee90fa55282f70fb149fb4a1c675ca0f0d98aa1946f472905852f6f32d78";
         private const string FolderPrefix = "Assets/__AvatarRecoveryPublicTests_";
         private const string Header = "MaterialName,MaterialPath,OriginalShaderName,RenderQueue,ShaderDefaultQueue,ShaderVersion\n";
         private const int OriginalQueue = 2100;
@@ -126,7 +126,7 @@ namespace AvatarRecovery.PublicTests
             LoadReport(Header + CsvRow("Example", "Example.mat", missingShader, queue, defaultQueue, ""));
             Assert.AreEqual(1, _viewer.Rows.Count);
             var actual = _viewer.QueueLabel(0);
-            if (expected == "unknown") Assert.That(actual, Is.EqualTo("Unknown").Or.EqualTo("不明"));
+            if (expected == "unknown") Assert.That(actual, Is.EqualTo("Unknown").Or.EqualTo("不明").Or.EqualTo("알 수 없음").Or.EqualTo("未知"));
             else Assert.AreEqual(expected, actual);
             AssertReportUnchanged();
         }
@@ -173,7 +173,7 @@ namespace AvatarRecovery.PublicTests
             var result = _viewer.Reassign();
             AssertMaterialState(path, _targetShader, useDefault ? -1 : currentQueue);
             AssertResult(result, useDefault ? 0 : 1, useDefault ? 1 : 0);
-            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明"));
+            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明").Or.EqualTo("알 수 없음").Or.EqualTo("未知"));
 
             var firstSave = File.ReadAllBytes(path);
             result = _viewer.Reassign();
@@ -200,7 +200,7 @@ namespace AvatarRecovery.PublicTests
         {
             var path = CreateMaterial("Default.mat", OriginalQueue);
             LoadReport(Header + CsvRow("Default", "Default.mat", _targetShader.name, "-1", "", ""));
-            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明"));
+            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明").Or.EqualTo("알 수 없음").Or.EqualTo("未知"));
             _viewer.SelectAll(true);
             AssertResult(_viewer.Reassign(), 0, 0);
             AssertMaterialState(path, _targetShader, -1);
@@ -286,7 +286,7 @@ namespace AvatarRecovery.PublicTests
                 "Legacy,Legacy.mat,Unavailable/Legacy,4800000,public-test-guid,Missing\n";
             LoadReport(legacy);
             Assert.AreEqual(1, _viewer.Rows.Count);
-            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明"));
+            Assert.That(_viewer.QueueLabel(0), Is.EqualTo("Unknown").Or.EqualTo("不明").Or.EqualTo("알 수 없음").Or.EqualTo("未知"));
             CollectionAssert.Contains(_viewer.ReadRowStrings(0), "Unavailable/Legacy");
             AssertReportUnchanged();
         }

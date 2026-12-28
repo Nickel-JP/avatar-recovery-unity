@@ -76,19 +76,20 @@ namespace AvatarRecovery.PublicTests
             var plainLog = Regex.Replace(resultLog, "<[^>]*>", string.Empty);
             return new ReassignmentSummary
             {
-                SuccessCount = ReadCount(plainLog, "Succeeded", "成功"),
-                SkippedCount = ReadCount(plainLog, "Skipped", "スキップ"),
-                FailedCount = ReadCount(plainLog, "Failed", "適用失敗"),
-                PreservedQueueCount = ReadCount(plainLog, "Current queue kept", "現在キュー設定を保持"),
-                DefaultCount = ReadCount(plainLog, "Shader default", "既定値で仮置き換え")
+                SuccessCount = ReadCount(plainLog, "Succeeded:", "成功", "성공"),
+                SkippedCount = ReadCount(plainLog, "Skipped:", "スキップ", "건너뜀", "跳过"),
+                FailedCount = ReadCount(plainLog, "Failed:", "失敗", "실패", "失败"),
+                PreservedQueueCount = ReadCount(plainLog, "Queue preserved:", "描画順を維持", "렌더 큐 유지", "保留渲染队列"),
+                DefaultCount = ReadCount(plainLog, "Shader default:", "既定値で仮置き換え", "셰이더 기본값", "着色器默认值")
             };
         }
 
-        private static int ReadCount(string log, string english, string japanese)
+        private static int ReadCount(string log, params string[] labels)
         {
-            var matches = Regex.Matches(log, "(?m)^(?:" + Regex.Escape(english) + "|" +
-                Regex.Escape(japanese) + ")\\s*:\\s*([0-9]+)\\s*$");
-            if (matches.Count != 1) throw new InvalidOperationException("結果件数を一意に取得できません: " + english);
+            // 各言語の見出しと件数が同じ行に一度だけ出ることを確認します。
+            var labelPattern = string.Join("|", labels.Select(Regex.Escape));
+            var matches = Regex.Matches(log, @"(?m)^(?:" + labelPattern + @")[ \t]+([0-9]+)[ \t]*\r?$");
+            if (matches.Count != 1) throw new InvalidOperationException("結果件数を一意に取得できません: " + labels[0]);
             return int.Parse(matches[0].Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
         }
 

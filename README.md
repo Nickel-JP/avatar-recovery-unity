@@ -1,8 +1,8 @@
 # AvatarRecovery Unity
 
-Restore supported Unity AssetBundles in Avatar and World projects on Windows. [Export selected objects to FBX for Blender](#fbx-export-for-blender).
+Restore supported Unity AssetBundles in Avatar and World projects on Windows. [Select individual assets in the Viewer](#assetbundle-viewer). [Export selected objects to FBX for Blender](#fbx-export-for-blender).
 
-**[Stable release 2.0.13](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.13)** · [Update history](#update-history)
+**[Stable release 2.0.14](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.14)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.13**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.14**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -28,7 +28,7 @@ Open **Settings → World Events** to see the detected SDK versions and status. 
 
 **Upgrading from the separate 2.0.10 module**
 
-If you installed the old module, it takes priority. Remove only **AvatarRecovery World Events** in **Window → Package Manager**, then choose **Automatic**. Remove the old module before uninstalling the Worlds SDK. See **AvatarRecovery → Manual → 2.1** in English or Japanese for the steps.
+If you installed the old module, it takes priority. Remove only **AvatarRecovery World Events** in **Window → Package Manager**, then choose **Automatic**. Remove the old module before uninstalling the Worlds SDK. See **AvatarRecovery → Manual** for the World Events upgrade steps.
 
 Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.0), [2.0.6](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.6), [2.0.7](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.7) and [2.0.8](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.8). Use these links for archived versions.
 
@@ -65,29 +65,37 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
+- [2.0.14 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.14.sha256.txt)
 - [2.0.13 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.13.sha256.txt)
-- [2.0.12 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.12.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
 
-Start standard recovery from **File Recovery**. After it finishes, review the summary. When the dialog offers **追加復元を開始**, select it to try to recover the remaining assets or choose **OK** to close the dialog.
+Start standard recovery from **File Recovery**. After it finishes, review the summary. When the dialog offers **Start additional recovery**, select it to try to recover the remaining assets or choose **OK** to close the dialog.
 
 To continue later, use the **Additional Recovery** section near the top of File Recovery. Select the restored data and click **Additional Recovery...**. The same button is available inside **Recovery History**. Keep the original file, restored output, and continuation data.
 
-In **Settings > Supplemental restoration**, choose **Manual** or **Automatic**. Manual is the default. Automatic starts supplemental recovery only if there are eligible assets and the required recovery data is available. You can start detailed validation from Recovery History. Supplemental work can take several minutes to 30 minutes or more, depending on the bundle and system.
+In **Settings → Additional Recovery**, choose **Manual** or **Automatic**. Manual is the default. Automatic starts supplemental recovery only if there are eligible assets and the required recovery data is available. You can start detailed validation from Recovery History. Supplemental work can take several minutes to 30 minutes or more, depending on the bundle and system.
 
 After the additional pass, review `復元内容.txt` and the files in `txt` for missing items, preserved edits and limits on verification.
 
+## AssetBundle Viewer
+
+Open **AvatarRecovery → AssetBundle Viewer** and drop in one supported bundle. Select a folder or individual assets. Leave **Include dependencies** on to keep references such as textures used by materials. You can start selecting items while the Viewer checks dependencies. Saving becomes available when the check finishes.
+
+**Save to Unity** writes to `Assets/AvatarRecoveryViewer` or a folder inside it. **Export** writes individual files or a UnityPackage outside the project. The Viewer has its own input and history, separate from File Recovery.
+
+Click **Temporary data** to check disk usage, reopen a conversion or delete selected entries. Completed analyses remain in `Library/AvatarRecoveryViewer` until removed. Back up any assets you need before deleting the project's Library.
+
 ## FBX Export for Blender
 
-Open **AvatarRecovery → FBX Export**. Drag a GameObject from the Hierarchy or a prefab from the Project window into the drop area. Check a parent to include its descendants, or choose individual parts. Check the mesh count before exporting. The exporter works without an additional Unity package.
+In **AvatarRecovery → Open Window → FBX Export**, drag GameObjects or prefabs into **Add** or the object list. Check a parent to include its descendants or choose individual parts. No extra Unity package is required.
 
-Use **Settings → FBX Export** to set the output folder. In **FBX Export → Advanced settings**, choose whether to ask for a file name each time. The same panel controls the origin, LOD, inactive objects, renderer filters, static mesh sharing, tangents, skinning, blend shapes and materials.
+Choose the output folder in **Settings → FBX Export**. In **Advanced settings**, choose the origin, LOD, skinning and texture options. Textures are embedded by default. If you choose **External folder**, keep the adjacent `_Textures` folder with the FBX.
 
-Textures are embedded by default. For external textures, keep the FBX and its adjacent `_Textures` folder together. To export without images, choose the no-textures option. In Blender, use Material Preview to see the assigned images. Unity shaders, scripts and animations are not included.
+To include motion, enable **Include animations** and use **Add from Animator** or assign a root and a clip. Choose **Keep rig** for bones and include blend shapes for facial expressions. **Bake current pose** exports a static shape without bones, weights or shape keys.
 
-Keep skinning and blend shapes for editing. To capture the current pose and expression as a static mesh, bake the pose. This removes skin weights and shape keys from the exported mesh and leaves the Unity object unchanged.
+In Blender, import the FBX with animation enabled. Open the Action Editor to select a clip and use Material Preview to check textures. Unity shaders, Animator transitions, events and material changes are not exported.
 
 ## Reproducible Tests
 
@@ -114,18 +122,15 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ## Update History
 
-### Version 2.0.13 - FBX export for Blender and clearer recovery results
+### Version 2.0.14 - Selective recovery and animated FBX export
 
-- Export selected objects or individual parts to a binary FBX directly from AvatarRecovery. Choose a destination in Settings and adjust export options in FBX Export. No additional Unity package is required.
-- Keep bones, weights and blend shapes for editing, or bake the current pose. Embed textures, save them beside the FBX, or omit them. Choose which LOD and hidden meshes to include.
-- Check the completion dialog or Recovery History for saved assets and any steps that remain. Open `復元内容.txt` in the output folder for a summary and the `txt` subfolder for details.
-- Additional recovery is offered automatically only when a supported asset needs it and the required files are available. Manual recovery remains available from Recovery History.
-- Unity built-in materials no longer appear as missing files. Exporting a Unity package preserves existing files with the same name. Missing package files are identified after an incomplete update.
-- The supported SDK range is unchanged. Restored assets can still require original scripts and shaders. Check dependencies before use.
-- We tested a fresh installation and an upgrade from 2.0.12 in ALCOM with VRChat SDK 3.10.6. All 66 files matched the signed package in both cases. The other nine packages kept their versions and dependencies.
-- All 64 public EditMode tests passed on Unity 2022.3.22f1, along with 30 package self-tests and 24 repository tests. We exported one selected child from a two-mesh model and verified that only that mesh opened for editing in Blender 4.2.1. We did not test playback or rendering in VRChat.
+- Open **AvatarRecovery → AssetBundle Viewer** to browse folders and previews, then save selected assets to Unity or export individual files or a UnityPackage. Reopen saved analyses from **Temporary data**. Deleting history removes the temporary files and keeps your saved exports.
+- In **FBX Export**, add objects from the Hierarchy or Project window. Choose animation clips and export bone motion and blend shapes for editing in Blender. Animation export is off by default.
+- The interface and manual now support English, Japanese, Korean and Simplified Chinese. The recovery dialog tells you when no assets require additional recovery.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. You may still need the original scripts and shaders.
+- The signed package passed all 64 EditMode tests in Unity 2022.3.22f1 with VRChat SDK 3.10.6. During development we also checked the Viewer with VRCA and VRCW files and imported animated FBX files in Blender 4.2.1.
 
-[2.0.13 validation scope](Tests/Results/2.0.13-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
+[2.0.14 validation scope](Tests/Results/2.0.14-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
 
 ## License
 
