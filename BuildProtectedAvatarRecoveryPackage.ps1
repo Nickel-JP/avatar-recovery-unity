@@ -3067,7 +3067,7 @@ function Test-AvatarRecoveryLogIsolation {
         }
         else {
             $owner = $types |
-                Where-Object { $_.FullName -eq $ownerNames[0] } |
+                Where-Object { $_.FullName -ceq $ownerNames[0] } |
                 Select-Object -First 1
             if (-not [string]::IsNullOrWhiteSpace($ExpectedFacadeTypeName) -and
                 $owner.FullName -ne $ExpectedFacadeTypeName) {

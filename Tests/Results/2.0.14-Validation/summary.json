@@ -1,0 +1,26 @@
+{
+  "packageVersion": "2.0.14",
+  "packageSha256": "582dc9f309905e9060e29daa7380c44b2592ba6a333d795827e2c1aad4be921e",
+  "assemblySha256": "bcc9ee90fa55282f70fb149fb4a1c675ca0f0d98aa1946f472905852f6f32d78",
+  "integratedModuleSha256": "edfdda9f28ddb8be4aecbb9f65a69b796b8eb9d3301868f31eefbffdf637d4ce",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "Windows, Unity Editor batch mode",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlPublished": false,
+  "testXmlSha256": "5437c3026eba5ddd874286c1e5ddbe73e7dd7a5da8f108b49b5a34c778806b8e",
+  "testXmlScope": "63 shader and material tests and one World Events compatibility test in an Avatars project. The test reader now accepts the four localized result formats.",
+  "packageSelfTests": 30,
+  "publicRepositoryTests": 24,
+  "developmentChecks": [
+    "Viewer selection and temporary data with VRCA and VRCW files",
+    "Animated FBX import in Blender 4.2.1",
+    "Language switching in Japanese, English, Korean and Simplified Chinese"
+  ],
+  "limitations": "The development checks used local files and are separate from the signed package tests. The EditMode suite does not exercise full recovery, the Viewer GUI, FBX import or package manager installation."
+}

@@ -1,6 +1,6 @@
 # Public package regression tests
 
-AvatarRecovery **2.0.13** passed [all 64 public EditMode tests](Results/2.0.13-Validation/summary.json) in Unity 2022.3.22f1 with VRChat SDK 3.10.6. The standalone runner uses SDK 3.10.5.
+AvatarRecovery **2.0.14** passed [all 64 public EditMode tests](Results/2.0.14-Validation/summary.json) in Unity 2022.3.22f1 with VRChat SDK 3.10.6. The standalone runner uses SDK 3.10.5.
 
 The runner verifies the signed package hash, creates test materials, textures, shaders and CSV reports, and saves the results as NUnit XML. You can run the suite without private avatar files, test helpers or product source code.
 
@@ -20,7 +20,7 @@ From the repository root, use PowerShell 7:
 
 ```powershell
 .\Build\Invoke-PublicUnityTests.ps1 `
-  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.13-PublicValidation' `
+  -ProjectPath 'G:\UnityTest\AvatarRecovery-2.0.14-PublicValidation' `
   -UnityPath 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe'
 ```
 
@@ -59,7 +59,9 @@ The repository check allows up to 1,610,612,736 bytes (1.5 GiB) of ZIP files und
 These are local test results. To reproduce an older run, use the repository revision for that version. Release and candidate results cover different builds and test groups.
 
 <details>
-<summary>2.0.12 and 2.0.11</summary>
+<summary>2.0.13, 2.0.12 and 2.0.11</summary>
+
+[2.0.13 validation results](Results/2.0.13-Validation/summary.json) cover the 64 EditMode tests and fresh installation and upgrade checks in ALCOM.
 
 The [2.0.12 validation summary](Results/2.0.12-Validation/summary.json) records a local run on Unity 2022.3.22f1 with SDK 3.10.6. The standalone public runner uses SDK 3.10.5. Version 2.0.12 passed all 64 EditMode cases. A separate avatar recovery test verified all 47 source textures after import, including shared images.
 

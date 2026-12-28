@@ -2,6 +2,16 @@
 
 The [project overview](README.md#update-history) shows the latest release. The 1.3.x releases listed below were withdrawn and are included here for reference.
 
+## Version 2.0.14 - Selective recovery and animated FBX export
+
+- Open **AvatarRecovery → AssetBundle Viewer** to browse folders and previews, then save selected assets to Unity or export individual files or a UnityPackage. Reopen saved analyses from **Temporary data**. Deleting history removes the temporary files and keeps your saved exports.
+- In **FBX Export**, add objects from the Hierarchy or Project window. Choose animation clips and export bone motion and blend shapes for editing in Blender. Animation export is off by default.
+- The interface and manual now support English, Japanese, Korean and Simplified Chinese. The recovery dialog tells you when no assets require additional recovery.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. You may still need the original scripts and shaders.
+- The signed package passed all 64 EditMode tests in Unity 2022.3.22f1 with VRChat SDK 3.10.6. During development we also checked the Viewer with VRCA and VRCW files and imported animated FBX files in Blender 4.2.1.
+
+[2.0.14 validation scope](Tests/Results/2.0.14-Validation/summary.json)
+
 ## Version 2.0.13 - FBX export for Blender and clearer recovery results
 
 - Export selected objects or individual parts to a binary FBX directly from AvatarRecovery. Choose a destination in Settings and adjust export options in FBX Export. No additional Unity package is required.
