@@ -1,5 +1,7 @@
 # AvatarRecovery Update History
 
+The [project overview](README.md#update-history) shows the latest release. The 1.3.x releases listed below were withdrawn and are included here for reference.
+
 ## Version 2.0.13 - FBX export for Blender and clearer recovery results
 
 - Export selected objects or individual parts to a binary FBX directly from AvatarRecovery. Choose a destination in Settings and adjust export options in FBX Export. No additional Unity package is required.
@@ -11,6 +13,8 @@
 - We tested a fresh installation and an upgrade from 2.0.12 in ALCOM with VRChat SDK 3.10.6. All 66 files matched the signed package in both cases. The other nine packages kept their versions and dependencies.
 - All 64 public EditMode tests passed on Unity 2022.3.22f1, along with 30 package self-tests and 24 repository tests. We exported one selected child from a two-mesh model and verified that only that mesh opened for editing in Blender 4.2.1. We did not test playback or rendering in VRChat.
 
+[2.0.13 validation scope](Tests/Results/2.0.13-Validation/summary.json)
+
 ## Version 2.0.12 - Windows temporary paths and shared textures
 
 - Fixed [#59](https://github.com/Nickel-JP/avatar-recovery-unity/issues/59). Windows recovery now recognizes the same temporary folder under its 8.3 short name and long name. You can keep your existing TEMP and TMP settings.
@@ -21,6 +25,8 @@
 - If a new World project is still initializing the Worlds SDK, wait for Unity to finish compiling and reloading scripts, then retry. Avatar projects do not need the Worlds SDK.
 - Tested fresh local installs and upgrades from 2.0.11 with VCC and ALCOM on Unity 2022.3.22f1 and VRChat SDK 3.10.6. Both retained the installed SDK and companion package versions. The supported SDK range is unchanged.
 - All 64 EditMode tests passed. Both avatar samples passed recovery and reload checks. Worlds can still require external types, references or shaders. On one sample the original AudioLink shader was unavailable and Unity reported a rendering error. The tests did not verify rendering with missing dependencies. Check the recovery report and review the scene in Unity.
+
+[2.0.12 validation scope](Tests/Results/2.0.12-Validation/summary.json)
 
 ## Version 2.0.11 - Built-in World Events and SDK detection
 
@@ -76,6 +82,11 @@ Older ZIPs and signatures remain available from GitHub Releases for [2.0.0](http
 **Known limitations.** Large projects can still pause during additional recovery. The longest observed gaps between Editor updates were 3.436 seconds and 0.945 seconds for the two Avatar inputs. One restored BlendShape clip still had a small interpolation difference near a zero-value hold. The recovery runs included warnings. Review the recovery report and check animation playback before publishing recovered content.
 
 ## Version 2.0.7 - Editor update
+
+- **Added AvatarLockPicker**
+  Select a folder restored with AvatarRecover to detect and analyze lock systems within the avatar and find the passcode.
+- **Added CopyrightCheckBypass**
+  Bypasses the copyright confirmation prompt during upload without displaying it. This option can be toggled on or off in Settings.
 
 - Keeps initial VRChat SDK consent under the user's control.
 - Retains the Unity 2022.3.22f1 and VRChat SDK 3.10.5 to below 3.11.0 requirements from 2.0.6.
@@ -197,8 +208,6 @@ Supplemental-pass completion is not a guarantee that every bundled object has pa
 - Added public synthetic-input EditMode tests, a repeatable Windows runner, and separate Unity workflow configuration.
 - Added CI checks for version agreement, signed update metadata, withdrawn downloads, and package size.
 
-Recent release notes are shown in [README.md](README.md). This page keeps the older entries so the GitHub project overview stays shorter.
-
 ## Version 1.2.21 — Shader Version Detection
 
 - Fixed Shader Lists displaying unrelated conversion values or SDK versions as the original shader version.
@@ -275,6 +284,11 @@ Recent release notes are shown in [README.md](README.md). This page keeps the ol
 - If an AAO repair candidate cannot be accepted, recovery now keeps the original Raw prefab only when that prefab can be reloaded successfully.
 - Kept the version 1.2.10 workflow and compatibility. HotSwap and animation-processing changes from the withdrawn 1.3.x line are not included.
 
+## Rollback to 1.2.10
+
+- Restored version 1.2.10 as the current supported public release because of reliability issues reported in later versions.
+- Existing 1.3.x installations are not downgraded automatically.
+
 ## Version 1.3.6 — Expression Menu Icon Compatibility
 
 - Fixed a recovery failure where valid PNG icons in restored Expression Menus could be rejected because Unity represents the loaded image using a different compatible texture format.
@@ -307,6 +321,41 @@ Recent release notes are shown in [README.md](README.md). This page keeps the ol
 - Thumbnail and input-file problems are reported before startup with clear guidance in the HotSwap window.
 - The existing VCC, ALCOM, and VRChat SDK login workflow is unchanged. Run HotSwap from a Unity Editor where VRChat SDK login is already confirmed; the official VRChat consent confirmation may still appear when required by the SDK.
 - No folder deletion, SDK replacement, or additional login setup is required for this update.
+
+## Version 1.3.2 — HotSwap Reliability and Performance
+
+- Fixed an issue that could prevent the dedicated Avatar HotSwap Unity environment from being prepared.
+- Fixed a compatibility issue that could reject recoverable older or unusually structured Avatar bundles during Avatar HotSwap validation.
+- Existing incomplete or outdated dedicated environments are safely prepared again without requiring users to delete folders or replace SDK files manually.
+- Preserved login handoff, Worker startup and resume behavior, and the existing alternate recovery flow.
+- Reduced World HotSwap processing time while preserving the existing workflow, validation, and recovery behavior.
+- Added drag-and-drop input for Avatar and World thumbnails and VRCA/VRCW files while keeping the existing Browse buttons.
+- Renamed the dedicated Unity displays and template assets so Avatar and World HotSwap environments are easier to identify.
+- Kept normal recovery, Expression Menu recovery, and the version 1.3.1 AAO improvements unchanged.
+- Use the existing `Prepare dedicated Unity for HotSwap` or Avatar HotSwap action normally; no additional recovery steps are required.
+
+## Version 1.3.1 — AAO Recovery Reliability and Faster Animation Processing
+
+- Expanded compatibility with valid AAO-generated mesh layouts that could previously be rejected as damaged.
+- When an AAO repair candidate cannot be adopted safely, recovery now continues with the verified reloadable Raw prefab instead of rolling back the whole result. Recovery still stops if the original prefab itself cannot be reloaded safely.
+- Reduced repeated AnimationClip discovery and import work. In the validation VRCA, total recovery time improved by about 13.8% and post-extraction processing by about 46%; actual results vary by avatar and system.
+- Preserved the existing per-clip Face animation separation, animation references, naming behavior, and recovered avatar appearance in regression validation.
+- Kept the existing public VPM repository URL.
+
+## Version 1.3.0 — Avatar and World HotSwap
+
+- Added Avatar and World HotSwap workflows that use a dedicated, validated Unity 2022.3.22f1 and VRChat SDK 3.10.2 environment for build and upload operations.
+- Reduced repeated processing and file-copy overhead. Under the same validation conditions, Avatar HotSwap completed about 12% faster and World HotSwap about 3.5–7% faster than the previous baseline; actual results vary by project and system.
+- Added a cleanup preview and explicit approval step. Cleanup stops without deleting data if the selected targets change after preview.
+- Improved interrupted-job recovery, completion records, worker shutdown, snapshot cleanup, and VRChat session safety.
+- Included the validated SDK content required by the dedicated HotSwap environment, avoiding an additional SDK download during HotSwap setup.
+- Kept the existing public VPM repository URL.
+
+## Version 1.2.10 — AAO Recovery Compatibility Hotfix
+
+- Fixed the AvatarRecovery 1.2.9 regression that incorrectly rejected valid AAO-generated meshes without active Bone Weights.
+- Preserved strict root-bone, used-bone, and prefab-reference validation for meshes that use Bone Weights.
+- Published the fix as version 1.2.10 so VCC and ALCOM retrieve the corrected package instead of reusing a cached 1.2.9 package.
 
 ## Recent Older Releases
 
@@ -386,6 +435,27 @@ Recent release notes are shown in [README.md](README.md). This page keeps the ol
 - Removed protection behavior that did not provide the intended security value.
 - Strengthened release verification and regression coverage.
 - Updated user-facing guidance so supported assurances and user responsibilities are easier to understand.
+
+### Version 1.2.0 — Recovery Stability and Failure Guidance
+
+- Improved the reliability of the main recovery workflow while preserving its existing behavior.
+- Added failure dialogs that show the failure reason and a recommended resolution when extraction, recovery, or automatic backup processing cannot continue.
+- Fixed a Unity startup issue that could incorrectly prevent AvatarRecovery from running.
+- Updated the VPM index so the active public package line points to 1.2.0.
+
+### Version 1.1.20 — Shader Lists Selection and Match Sorting
+
+- Added visible-row select all / clear controls to the `Material -> Shader` view in Shader Lists.
+- Added Match / Mismatch display filters. When neither filter is selected, both matching and mismatching rows are shown.
+- Added sorting options to keep original order, show matching shaders first, or show mismatching shaders first.
+- Updated the VPM index so the active public package line points to 1.1.20.
+
+### Version 1.1.19 — Project-Scoped Recovery History
+
+- Recovery history is now saved per Unity project instead of as a shared editor-wide list.
+- Reopening the same Unity project keeps its recovery history available.
+- Recovery history is capped to the latest 20 successful restores.
+- Updated the VPM index so the active public package line points to 1.1.19.
 
 ### Version 1.1.18 — Recovery History Serialization Fix
 
