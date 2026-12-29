@@ -1,0 +1,27 @@
+{
+  "packageVersion": "2.0.15",
+  "packageSha256": "6b643b7517c8e8dc10341e4fbb2700f917429c33bce2b188cacba0202a617afc",
+  "assemblySha256": "aa4c3fcb4816103f620e9728eba52cdf1f6983380260084b1e8837432f8749bd",
+  "integratedModuleSha256": "c815e4d828f325e3cb8e13a6f4ccfa8ad71a6e16015b3c1f119919b2964401dd",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "Windows, Unity Editor batch mode",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlPublished": false,
+  "testXmlSha256": "50f3e1963b7e0eaa3d82cd3424b6a61ce09896044a7f1130956c7c46e6a9104c",
+  "testXmlScope": "63 shader and material tests and one World Events compatibility test in an Avatars project.",
+  "packageSelfTests": 30,
+  "publicRepositoryTests": 24,
+  "developmentChecks": [
+    "One World recovery on a USB SSD took 9 min 9 s. The longest interval between Editor updates was 4.33 s. No interval reached 5 s.",
+    "The recovered scene contained 4,388 objects. All 235 image and audio files matched the previous development run. Seven existing missing scripts remained.",
+    "Blender 4.2.1 imported animated transforms, shape keys, camera settings and a diffuse RGB curve from a test FBX.",
+    "Simulated changes in processing time adjusted import batch sizes."
+  ],
+  "limitations": "These development checks are separate from the signed package tests. The EditMode suite does not run end-to-end recovery, Blender or package manager installation. Timings depend on the project, storage, system load and cache state. The drive test did not cover a physical HDD."
+}

@@ -2,6 +2,15 @@
 
 The [project overview](README.md#update-history) shows the latest release. The 1.3.x releases listed below were withdrawn and are included here for reference.
 
+## Version 2.0.15 - More responsive recovery and FBX animation checks
+
+- Unity stays responsive more often during recovery, especially when importing many assets, checking long animation clips and saving recovery records. Import batches adjust to the time Unity takes to process them.
+- **FBX Export** checks the selected objects and clips before saving. If no supported animation is available, you can cancel or export a static model. Camera focal length, focus distance and diffuse RGB curves for the first material are supported.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. Large scenes can still pause Unity while they open. Blender does not automatically connect diffuse color curves to shader nodes.
+- The signed package passed 64 EditMode tests in Unity 2022.3.22f1 with VRChat SDK 3.10.6. Separate development checks covered World recovery and animated FBX import in Blender 4.2.1.
+
+[2.0.15 validation scope](Tests/Results/2.0.15-Validation/summary.json)
+
 ## Version 2.0.14 - Selective recovery and animated FBX export
 
 - Open **AvatarRecovery → AssetBundle Viewer** to browse folders and previews, then save selected assets to Unity or export individual files or a UnityPackage. Reopen saved analyses from **Temporary data**. Deleting history removes the temporary files and keeps your saved exports.
