@@ -2,6 +2,14 @@
 
 The [project overview](README.md#update-history) shows the latest release. The 1.3.x releases listed below were withdrawn and are included here for reference.
 
+## Version 2.0.16 - Recovery progress after Unity imports assets
+
+- After assets appear in the Project window, the console shows which checks are still running and when the report is being saved. The final message still distinguishes success from completion with warnings.
+- In development tests, the wait from import to the final message fell from 104 to 99 seconds for one avatar and from 441 to 298 seconds for one world. Output checks matched. The world still had seven missing scripts. Neither full run was faster than its initial baseline.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. The signed package passed all 64 EditMode tests in Unity 2022.3.22f1 with SDK 3.10.6.
+
+[2.0.16 validation scope](Tests/Results/2.0.16-Validation/summary.json)
+
 ## Version 2.0.15 - More responsive recovery and FBX animation checks
 
 - Unity stays responsive more often during recovery, especially when importing many assets, checking long animation clips and saving recovery records. Import batches adjust to the time Unity takes to process them.
