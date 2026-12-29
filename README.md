@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles in Avatar and World projects on Windows. [Select individual assets in the Viewer](#assetbundle-viewer). [Export selected objects to FBX for Blender](#fbx-export-for-blender).
 
-**[Stable release 2.0.14](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.14)** · [Update history](#update-history)
+**[Stable release 2.0.15](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.15)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.14**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.15**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -65,8 +65,8 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
+- [2.0.15 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.15.sha256.txt)
 - [2.0.14 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.14.sha256.txt)
-- [2.0.13 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.13.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -95,7 +95,7 @@ Choose the output folder in **Settings → FBX Export**. In **Advanced settings*
 
 To include motion, enable **Include animations** and use **Add from Animator** or assign a root and a clip. Choose **Keep rig** for bones and include blend shapes for facial expressions. **Bake current pose** exports a static shape without bones, weights or shape keys.
 
-In Blender, import the FBX with animation enabled. Open the Action Editor to select a clip and use Material Preview to check textures. Unity shaders, Animator transitions, events and material changes are not exported.
+In Blender, import the FBX with animation enabled. Open the Action Editor to select a clip and use Material Preview to check textures. If the selected clips have no supported curves, you can cancel or export a static model. Camera focal length and focus distance are supported. Blender imports diffuse RGB curves for the first material but does not automatically connect them to the Base Color input of a shader node. Unity shaders, Animator transitions, events and material swaps are not exported.
 
 ## Reproducible Tests
 
@@ -122,15 +122,14 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ## Update History
 
-### Version 2.0.14 - Selective recovery and animated FBX export
+### Version 2.0.15 - More responsive recovery and FBX animation checks
 
-- Open **AvatarRecovery → AssetBundle Viewer** to browse folders and previews, then save selected assets to Unity or export individual files or a UnityPackage. Reopen saved analyses from **Temporary data**. Deleting history removes the temporary files and keeps your saved exports.
-- In **FBX Export**, add objects from the Hierarchy or Project window. Choose animation clips and export bone motion and blend shapes for editing in Blender. Animation export is off by default.
-- The interface and manual now support English, Japanese, Korean and Simplified Chinese. The recovery dialog tells you when no assets require additional recovery.
-- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. You may still need the original scripts and shaders.
-- The signed package passed all 64 EditMode tests in Unity 2022.3.22f1 with VRChat SDK 3.10.6. During development we also checked the Viewer with VRCA and VRCW files and imported animated FBX files in Blender 4.2.1.
+- Unity stays responsive more often during recovery, especially when importing many assets, checking long animation clips and saving recovery records. Import batches adjust to the time Unity takes to process them.
+- **FBX Export** checks the selected objects and clips before saving. If no supported animation is available, you can cancel or export a static model. Camera focal length, focus distance and diffuse RGB curves for the first material are supported.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. Large scenes can still pause Unity while they open. Blender does not automatically connect diffuse color curves to shader nodes.
+- The signed package passed 64 EditMode tests in Unity 2022.3.22f1 with VRChat SDK 3.10.6. Separate development checks covered World recovery and animated FBX import in Blender 4.2.1.
 
-[2.0.14 validation scope](Tests/Results/2.0.14-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
+[2.0.15 validation scope](Tests/Results/2.0.15-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
 
 ## License
 
