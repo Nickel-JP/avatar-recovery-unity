@@ -1,6 +1,6 @@
 #requires -Version 7.2
 param(
-    [string]$ProjectPath = 'G:\UnityTest\AvatarRecovery-2.0.15-PublicValidation',
+    [string]$ProjectPath = 'G:\UnityTest\AvatarRecovery-2.0.16-PublicValidation',
     [string]$UnityPath = 'C:\Program Files\Unity\Hub\Editor\2022.3.22f1\Editor\Unity.exe',
     [string]$ResultsPath = '',
     [switch]$PrepareOnly
@@ -9,10 +9,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $unityVersion = '2022.3.22f1'
-$packageVersion = '2.0.15'
+$packageVersion = '2.0.16'
 $packageId = 'com.nickel-jp.avatar-recovery'
-$packageSha256 = '6b643b7517c8e8dc10341e4fbb2700f917429c33bce2b188cacba0202a617afc'
-$assemblySha256 = 'aa4c3fcb4816103f620e9728eba52cdf1f6983380260084b1e8837432f8749bd'
+$packageSha256 = 'c01c4ac7b719fd0cd6e036aef01095e2ce60c26df40d35b6ba172a67e37f2d4a'
+$assemblySha256 = '5c79bb7eb47287936806f14e3cac8f4d5eb8bbc2eb56dbaad444ed0dc3a43555'
 $allowedRoot = [IO.Path]::GetFullPath('G:\UnityTest')
 $projectRoot = [IO.Path]::GetFullPath($ProjectPath).TrimEnd('\')
 $runId = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')

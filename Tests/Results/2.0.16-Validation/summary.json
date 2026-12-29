@@ -1,0 +1,27 @@
+{
+  "packageVersion": "2.0.16",
+  "packageSha256": "c01c4ac7b719fd0cd6e036aef01095e2ce60c26df40d35b6ba172a67e37f2d4a",
+  "assemblySha256": "5c79bb7eb47287936806f14e3cac8f4d5eb8bbc2eb56dbaad444ed0dc3a43555",
+  "integratedModuleSha256": "85db882b12604b5fc585caf3510a87e3d857e852e69c998ba0f37b2ea0dd8cfe",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "Windows, Unity Editor batch mode",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlPublished": false,
+  "testXmlSha256": "0f3e6916c90e74f9e4079267324c61acb4d7fa745aa9beefb49c75d84f7a9b42",
+  "testXmlScope": "63 shader and material tests and one World Events compatibility test in an Avatars project.",
+  "packageSelfTests": 30,
+  "publicRepositoryTests": 24,
+  "developmentChecks": [
+    "The baseline was the previous development code with progress messages enabled. Import-to-final-message times for one avatar were 104.053 s and 121.476 s at baseline and 99.492 s with this update. One world went from 440.604 s to 297.607 s.",
+    "Elapsed time from the start of recovery to the final message went from 268.240 s to 377.197 s for the avatar and from 1069.921 s to 1071.517 s for the world. A repeat avatar baseline took 391.537 s.",
+    "After matching generated identifiers to their targets, 901 avatar assets and 920 world assets matched the baseline. Recovery status matched for 1,417 and 14,964 source objects respectively. The world retained seven missing scripts and its completion warning.",
+    "The world run logged six client errors relayed by the SDK and one Android device discovery exception. The saved scene reopened with the same 4,388 objects and five Udon behaviours."
+  ],
+  "limitations": "Development checks used two inputs in a Unity batch harness with console rendering. Runs overlapped and storage load varied. Timing changes are sample results. The signed package EditMode suite does not perform end-to-end recovery, test the live VRChat client or verify installation through VCC or ALCOM."
+}
