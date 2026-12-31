@@ -2,7 +2,7 @@
 
 Restore supported Unity AssetBundles in Avatar and World projects on Windows. [Select individual assets in the Viewer](#assetbundle-viewer). [Export selected objects to FBX for Blender](#fbx-export-for-blender).
 
-**[Stable release 2.0.16](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.16)** · [Update history](#update-history)
+**[Stable release 2.0.17](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.17)** · [Update history](#update-history)
 
 ## Install
 
@@ -14,7 +14,7 @@ Choose your package manager to add the repository.
 
 Open your Avatar or World project in VCC or ALCOM and install **Avatar Recovery**.
 
-Close Unity, refresh the repository in VCC or ALCOM and select **2.0.16**.
+Close Unity, refresh the repository in VCC or ALCOM and select **2.0.17**.
 
 VCC and ALCOM list the three newest supported versions. The withdrawn 1.3.x ZIPs are excluded from the current package directory. Their changelog entries and historical Git copies are retained.
 
@@ -65,8 +65,8 @@ Join the official AvatarRecovery Discord server for update announcements, bug re
 Before importing a manually downloaded package, compare its SHA-256 with the checksum for that version. You can also check the DLL signature against the published certificate.
 
 - [Download verification steps](VERIFICATION.md)
+- [2.0.17 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.17.sha256.txt)
 - [2.0.16 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.16.sha256.txt)
-- [2.0.15 SHA-256 checksum](checksums/com.nickel-jp.avatar-recovery-2.0.15.sha256.txt)
 - [Code-signing certificate](certificates/avatar-recovery-self-signed-code-signing.cer)
 
 ## Standard and Supplemental Recovery
@@ -122,13 +122,14 @@ Avatar projects should install `VRChat SDK - Avatars`; world projects should ins
 
 ## Update History
 
-### Version 2.0.16 - Recovery progress after Unity imports assets
+### Version 2.0.17 - Fewer interruptions during avatar recovery
 
-- After assets appear in the Project window, the console shows which checks are still running and when the report is being saved. The final message still distinguishes success from completion with warnings.
-- In development tests, the wait from import to the final message fell from 104 to 99 seconds for one avatar and from 441 to 298 seconds for one world. Output checks matched. The world still had seven missing scripts. Neither full run was faster than its initial baseline.
-- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. The signed package passed all 64 EditMode tests in Unity 2022.3.22f1 with SDK 3.10.6.
+- Avatar recovery can now finish when only the AAO inspection copy changes or becomes unreadable. If the original prefab is still intact and readable, the tool keeps it and asks you to check the meshes. This warning stays visible after automatic supplemental recovery.
+- A timestamp change alone no longer stops animation binding checks when the prefab, mesh and associated metadata are unchanged.
+- If recovery stops, the report distinguishes confirmed cancellation from other interruptions and shows where files were preserved when available.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. The signed package passed 64 EditMode tests on Unity 2022.3.22f1 with SDK 3.10.6.
 
-[2.0.16 validation scope](Tests/Results/2.0.16-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
+[2.0.17 validation scope](Tests/Results/2.0.17-Validation/summary.json) · [View the full update history](UPDATE_HISTORY.md)
 
 ## License
 

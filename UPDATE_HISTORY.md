@@ -2,6 +2,15 @@
 
 The [project overview](README.md#update-history) shows the latest release. The 1.3.x releases listed below were withdrawn and are included here for reference.
 
+## Version 2.0.17 - Fewer interruptions during avatar recovery
+
+- Avatar recovery can now finish when only the AAO inspection copy changes or becomes unreadable. If the original prefab is still intact and readable, the tool keeps it and asks you to check the meshes. This warning stays visible after automatic supplemental recovery.
+- A timestamp change alone no longer stops animation binding checks when the prefab, mesh and associated metadata are unchanged.
+- If recovery stops, the report distinguishes confirmed cancellation from other interruptions and shows where files were preserved when available.
+- Windows, Unity 2022.3 and VRChat SDK Base 3.10.5 through 3.10.x remain supported. The signed package passed 64 EditMode tests on Unity 2022.3.22f1 with SDK 3.10.6.
+
+[2.0.17 validation scope](Tests/Results/2.0.17-Validation/summary.json)
+
 ## Version 2.0.16 - Recovery progress after Unity imports assets
 
 - After assets appear in the Project window, the console shows which checks are still running and when the report is being saved. The final message still distinguishes success from completion with warnings.
