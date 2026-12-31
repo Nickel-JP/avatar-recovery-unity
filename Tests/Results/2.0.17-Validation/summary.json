@@ -1,0 +1,28 @@
+{
+  "packageVersion": "2.0.17",
+  "packageSha256": "8c0c7ee005a960cb90ca3acc24d2e48259bcc61ecaa0652ff51ee994fa88cb83",
+  "assemblySha256": "01b96ba7bfb5792a7ee22f79effab8c015c80c915ce2fa08e413f823420cf1c1",
+  "integratedModuleSha256": "24375ffec4f3e88df7a7bdfe3ddf621896ee1db2a52822ac7e3636e4611cede7",
+  "unityVersion": "2022.3.22f1",
+  "sdkVersion": "3.10.6",
+  "executionEnvironment": "Windows, Unity Editor batch mode",
+  "testAssembly": "AvatarRecovery.PublicTests",
+  "result": "Passed",
+  "total": 64,
+  "passed": 64,
+  "failed": 0,
+  "skipped": 0,
+  "testXmlPublished": false,
+  "testXmlSha256": "9a1c74140a0f305e1cbfeceddfad03aa64e0e752824d3d3d5ee5202496192416",
+  "testXmlScope": "63 shader and material tests and one World Events compatibility test in an Avatars project.",
+  "packageSelfTests": 30,
+  "publicRepositoryTests": 24,
+  "developmentChecks": [
+    "An avatar recovery with an unsaved change to the AAO inspection copy finished with a warning. Changes to the original prefab and cancellation requests still stopped recovery.",
+    "Repeated timestamp changes did not interrupt avatar recovery. A content change stopped recovery and the edited file was preserved. Checks included Japanese, English, Korean and Simplified Chinese.",
+    "On an existing output folder, an interrupted restore kept the prior files and preserved the in-progress edit separately. The AAO warning carried over to the same output only.",
+    "A world input and its inventory were identified as a scene and excluded from avatar rig processing."
+  ],
+  "signedPackageGuiCheck": "One test avatar completed standard recovery and then manual supplemental recovery in Unity 2022.3.22f1. Both runs saved a report. The original user file was not available.",
+  "limitations": "Development tests used local inputs and simulated edits. The 64 EditMode tests cover the public test assembly only. No live VRChat session or fresh VCC or ALCOM installation was tested."
+}
