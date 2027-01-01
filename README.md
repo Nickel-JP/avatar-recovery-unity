@@ -7,6 +7,7 @@ Restore supported Unity AssetBundles in Avatar and World projects on Windows. [S
 - 日本語
 - 中文
 - 한국어
+
 As the developer of this tool is Japanese, Japanese is generally given priority. If some content has not yet been translated into your supported language, please wait until it becomes available.
 
 **[Stable release 2.0.17](https://github.com/Nickel-JP/avatar-recovery-unity/releases/tag/v2.0.17)** · [Update history](#update-history)
